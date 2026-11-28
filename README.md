@@ -94,6 +94,40 @@ The force band covers the shoulder length tolerance (0/+0.25), the printed stack
 
 Tools: a 3 mm hex key (seam), a 3/16" hex key (camera), a soldering iron with insert tips (inserts, and the knob heads).
 
+## Printed hardware
+
+No steel screws, disc springs or brass inserts? `uv run python -m holder.hardware` writes printed stand-ins to `exports/additional-items/`: each item in print pose as `.step`, `.stl` and `.3mf`, and two plates for a Bambu Lab A1 mini (180 × 180 bed) with spares. Each item keeps the size of the part it replaces, so every fit above still holds, and bought parts drop in later.
+
+| Item | Replaces | Used | On the plate | Material | Notes |
+| --- | --- | --- | --- | --- | --- |
+| `screw_m5_l35` | ISO 7379 M5 × 35 (seam) | 4 | 6 | PETG | Prints lying on a flat at the thread root; 3 mm hex socket |
+| `screw_m6_l20` | ISO 7379 M6 × 20 (J1, J2, J3) | 3 | 5 | PETG | No socket: the head presses into the knob with epoxy, and the flat keys it |
+| `screw_m6_l40` | ISO 7379 M6 × 40 (pan pivot) | 1 | 2 | PETG | As above |
+| `screw_camera` | 1/4"-20 × 1/2" socket head | 1 | 3 | PETG | Prints head down. Snug by hand only |
+| `insert_m5`, `insert_m6` | ruthex heat-set inserts | 4 each | 6 each | PETG | Six crush ribs. Epoxy, press to the bottom of the hole: the top then sits 0.2 mm under the face, where the brass would |
+| `washer_m8` | ISO 7089 M8 | 8 | 12 | PETG | Joints only. The seam ring takes the seam's washer |
+| `washer_m6_large` | ISO 7093 M6 | 1 | 2 | PETG | Camera screw |
+| `ring_j_*` | 5 × DIN 2093 B16 (J1, J2, pivot) | 3 | 4 per grade | TPU 95A | 14 mm across |
+| `ring_j3_*` | 5 × B16 (J3) | 1 | 2 per grade | TPU 95A | 13 mm across |
+| `ring_seam_*` | 6 × DIN 2093 C14 and the M8 seat washer | 4 | 5 per grade | TPU 95A | 10.2 mm across |
+
+Plates: `plate_a1mini_petg.3mf` (42 parts) and `plate_a1mini_tpu95a.3mf` (33 rings). PETG: 0.12 mm layers, 100 % infill. TPU 95A: 0.2 mm layers, 100 % infill, slow. Bambu Studio keeps the layout; press Arrange if it does not.
+
+**Rings.** A TPU ring at the stack's height plus a squeeze stands in for each disc-spring stack. Its force is the TPU's stiffness times the squeeze. Makers publish 10 to 30 MPa for TPU 95A, so each ring comes in three grades, marked by notches on the edge: 1 soft, 2 std, 3 firm. Start with std. If a joint slips under the camera, use firm. If the knob takes real effort over its last turn, use soft. Estimated force at 20 MPa:
+
+<!-- hwforce:start -->
+| Stop | Ring OD x ID | soft | std | firm | 1x load needs | Screw core at 0.25 UTS |
+| --- | --- | --- | --- | --- | --- | --- |
+| J1, J2 | 14 x 9 | 67 N | 109 N | 149 N | 96 N | 171 N |
+| pan pivot | 14 x 9 | 67 N | 109 N | 149 N | 94 N | 171 N |
+| J3 | 13 x 9 | 49 N | 79 N | 108 N | 73 N | 171 N |
+| seam | 10.2 x 8.2 | 80 N | 94 N | 108 N | 16 N | 119 N |
+<!-- hwforce:end -->
+
+The seam ring must keep pushing while the liner ribs crush 0.6 mm over time. At std it still gives 28 N after the full crush, firm 43 N, soft 11 N.
+
+**What it costs.** The printed set holds the 1× load (1.0 kg estimated), not the 2× the steel set holds. Sustained screw stress at std is 0.16 to 0.2 of PETG's along-layer strength, where the main build allows 0.1 for printed parts, so the screws will creep. Only geometry is checked: valid solids, overhangs, ISO lengths by rays, each screw at its stop in its insert (four sliced planes, no overlap), each insert in its real hole (only the ribs bite), plates on the bed with no overlaps. The forces above are estimates, not measured. Replace the set with steel when you can.
+
 ## Install
 
 Clamp the collar so the column top is at most **181 mm** above the collar's bottom face. The hero pose reaches back over the column; a taller column hits the arm. The build measures this limit on the solids (`column top limit` row) and the renders show the column ending 100 mm above the collar.
@@ -159,10 +193,11 @@ After the coupons:
 | `uv sync` | Install build123d 0.11 and the dev tools (Python 3.12) |
 | `uv run python -m holder` | Check, then write `exports/` and line previews in `out/` |
 | `uv run python -m holder --bom` | Print the hardware table |
+| `uv run python -m holder.hardware` | Check, then write the printed hardware and A1 mini plates to `exports/additional-items/` |
 | `uv run pytest` | Every check, the negative cases, and the README BOM |
 | `uv run ruff check src tests tools` | Lint |
 | `uv run --with pillow python tools/render/meshes.py` | Cycles renders into `docs/renders` (needs flatpak `org.blender.Blender` 5.2) |
 
 ## Layout
 
-`src/holder/params.py` holds every dimension, with the source of each bought part. `form.py` holds the curves: G2 corners and blends, the turtle of conics, skins and turned bodies, the curvature probe. `stops.py` is the spring-stop joint: its design length, force band, solids and rows. `common.py` holds the checks, inserts, bearing and section probes, the surface-continuity probe and the bought solids. `collar.py` and `arm.py` build parts and return `checks()`; they never export. `assembly.py` places everything, measures the stops, loads, sweeps and the install limit. `export.py` writes files and does not repair geometry.
+`src/holder/params.py` holds every dimension, with the source of each bought part. `form.py` holds the curves: G2 corners and blends, the turtle of conics, skins and turned bodies, the curvature probe. `stops.py` is the spring-stop joint: its design length, force band, solids and rows. `common.py` holds the checks, inserts, bearing and section probes, the surface-continuity probe and the bought solids. `collar.py` and `arm.py` build parts and return `checks()`; they never export. `assembly.py` places everything, measures the stops, loads, sweeps and the install limit. `export.py` writes files and does not repair geometry. `hardware.py` builds the printed stand-ins for the bought hardware, their checks and the plates.

@@ -47,23 +47,41 @@ def _report(section: str, rows: list[Check], log: list[dict]) -> bool:
     return all(row.ok for row in rows)
 
 
-def mesh_3mf_volume(path: Path) -> float:
-    """Signed volume of every triangle mesh in a 3MF, read from the file itself.
+def mesh_volumes(path: Path) -> dict[str, float]:
+    """Volume of each triangle-mesh object in a 3MF, by object id, read from the file itself.
 
     Mesher().read() rebuilds an OCCT face per triangle, which takes minutes on a fine
     mesh. The divergence-theorem sum over the stored triangles is the same volume.
     """
     with zipfile.ZipFile(path) as archive:
         model = ElementTree.fromstring(archive.read("3D/3dmodel.model"))
-    total = 0.0
-    for mesh in model.iter(f"{{{CORE_3MF}}}mesh"):
+    volumes = {}
+    for item in model.iter(f"{{{CORE_3MF}}}object"):
+        mesh = item.find(f"{{{CORE_3MF}}}mesh")
+        if mesh is None:
+            continue
         points = [(float(v.get("x")), float(v.get("y")), float(v.get("z")))
                   for v in mesh.iter(f"{{{CORE_3MF}}}vertex")]
+        total = 0.0
         for tri in mesh.iter(f"{{{CORE_3MF}}}triangle"):
             a, b, c = (points[int(tri.get(key))] for key in ("v1", "v2", "v3"))
             total += (a[0] * (b[1] * c[2] - b[2] * c[1]) - a[1] * (b[0] * c[2] - b[2] * c[0])
                       + a[2] * (b[0] * c[1] - b[1] * c[0])) / 6
-    return abs(total)
+        volumes[item.get("id")] = abs(total)
+    return volumes
+
+
+def mesh_3mf_volume(path: Path) -> float:
+    """Volume of every triangle mesh in a 3MF, each counted once."""
+    return sum(mesh_volumes(path).values())
+
+
+def build_3mf_volume(path: Path) -> float:
+    """Volume of everything a 3MF's build places: each object once per build item."""
+    with zipfile.ZipFile(path) as archive:
+        model = ElementTree.fromstring(archive.read("3D/3dmodel.model"))
+    volumes = mesh_volumes(path)
+    return sum(volumes[item.get("objectid")] for item in model.iter(f"{{{CORE_3MF}}}item"))
 
 
 def round_trip_rows(part: Part, stem: Path) -> list[Check]:

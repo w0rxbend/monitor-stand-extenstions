@@ -1,0 +1,792 @@
+{
+ "passed": true,
+ "checks": 131,
+ "rows": [
+  {
+   "section": "screw_m5_l35",
+   "name": "one solid",
+   "ok": true,
+   "measured": "1 solid, 1396.7 mm3, valid=True"
+  },
+  {
+   "section": "screw_m5_l35",
+   "name": "screw_m5_l35: overhang <= 45 deg or bridge <= 10 mm",
+   "ok": true,
+   "measured": "none"
+  },
+  {
+   "section": "screw_m5_l35",
+   "name": "screw_m5_l35: shoulder length (ISO 7379 l1), measured",
+   "ok": true,
+   "measured": "35.000 mm (range 34.99..35.01)"
+  },
+  {
+   "section": "screw_m5_l35",
+   "name": "screw_m5_l35: thread past the shoulder (ISO 7379 b)",
+   "ok": true,
+   "measured": "9.750 mm (min 9.74)"
+  },
+  {
+   "section": "screw_m5_l35",
+   "name": "screw_m5_l35: thread core under the print flat, measured",
+   "ok": true,
+   "measured": "2.037 mm (min 1.97699)"
+  },
+  {
+   "section": "screw_m6_l20",
+   "name": "one solid",
+   "ok": true,
+   "measured": "1 solid, 1595.5 mm3, valid=True"
+  },
+  {
+   "section": "screw_m6_l20",
+   "name": "screw_m6_l20: overhang <= 45 deg or bridge <= 10 mm",
+   "ok": true,
+   "measured": "none"
+  },
+  {
+   "section": "screw_m6_l20",
+   "name": "screw_m6_l20: shoulder length (ISO 7379 l1), measured",
+   "ok": true,
+   "measured": "20.000 mm (range 19.99..20.01)"
+  },
+  {
+   "section": "screw_m6_l20",
+   "name": "screw_m6_l20: thread past the shoulder (ISO 7379 b)",
+   "ok": true,
+   "measured": "11.250 mm (min 11.24)"
+  },
+  {
+   "section": "screw_m6_l20",
+   "name": "screw_m6_l20: thread core under the print flat, measured",
+   "ok": true,
+   "measured": "2.379 mm (min 2.36873)"
+  },
+  {
+   "section": "screw_m6_l40",
+   "name": "one solid",
+   "ok": true,
+   "measured": "1 solid, 2461.3 mm3, valid=True"
+  },
+  {
+   "section": "screw_m6_l40",
+   "name": "screw_m6_l40: overhang <= 45 deg or bridge <= 10 mm",
+   "ok": true,
+   "measured": "none"
+  },
+  {
+   "section": "screw_m6_l40",
+   "name": "screw_m6_l40: shoulder length (ISO 7379 l1), measured",
+   "ok": true,
+   "measured": "40.000 mm (range 39.99..40.01)"
+  },
+  {
+   "section": "screw_m6_l40",
+   "name": "screw_m6_l40: thread past the shoulder (ISO 7379 b)",
+   "ok": true,
+   "measured": "11.250 mm (min 11.24)"
+  },
+  {
+   "section": "screw_m6_l40",
+   "name": "screw_m6_l40: thread core under the print flat, measured",
+   "ok": true,
+   "measured": "2.379 mm (min 2.36873)"
+  },
+  {
+   "section": "screw_camera",
+   "name": "one solid",
+   "ok": true,
+   "measured": "1 solid, 666.0 mm3, valid=True"
+  },
+  {
+   "section": "screw_camera",
+   "name": "screw_camera: overhang <= 45 deg or bridge <= 10 mm",
+   "ok": true,
+   "measured": "none"
+  },
+  {
+   "section": "insert_m5",
+   "name": "one solid",
+   "ok": true,
+   "measured": "1 solid, 139.2 mm3, valid=True"
+  },
+  {
+   "section": "insert_m5",
+   "name": "insert_m5: overhang <= 45 deg or bridge <= 10 mm",
+   "ok": true,
+   "measured": "none"
+  },
+  {
+   "section": "insert_m5",
+   "name": "insert_m5: wall at the thread root (one 0.4 line)",
+   "ok": true,
+   "measured": "0.530 mm (min 0.4)"
+  },
+  {
+   "section": "insert_m5",
+   "name": "insert_m5: top face under the part face when bottomed",
+   "ok": true,
+   "measured": "0.200 mm (range 0.19..0.21)"
+  },
+  {
+   "section": "insert_m6",
+   "name": "one solid",
+   "ok": true,
+   "measured": "1 solid, 318.4 mm3, valid=True"
+  },
+  {
+   "section": "insert_m6",
+   "name": "insert_m6: overhang <= 45 deg or bridge <= 10 mm",
+   "ok": true,
+   "measured": "none"
+  },
+  {
+   "section": "insert_m6",
+   "name": "insert_m6: wall at the thread root (one 0.4 line)",
+   "ok": true,
+   "measured": "0.830 mm (min 0.4)"
+  },
+  {
+   "section": "insert_m6",
+   "name": "insert_m6: top face under the part face when bottomed",
+   "ok": true,
+   "measured": "0.200 mm (range 0.19..0.21)"
+  },
+  {
+   "section": "washer_m8",
+   "name": "one solid",
+   "ok": true,
+   "measured": "1 solid, 233.0 mm3, valid=True"
+  },
+  {
+   "section": "washer_m8",
+   "name": "washer_m8: overhang <= 45 deg or bridge <= 10 mm",
+   "ok": true,
+   "measured": "none"
+  },
+  {
+   "section": "washer_m6_large",
+   "name": "one solid",
+   "ok": true,
+   "measured": "1 solid, 355.7 mm3, valid=True"
+  },
+  {
+   "section": "washer_m6_large",
+   "name": "washer_m6_large: overhang <= 45 deg or bridge <= 10 mm",
+   "ok": true,
+   "measured": "none"
+  },
+  {
+   "section": "ring_j_soft",
+   "name": "one solid",
+   "ok": true,
+   "measured": "1 solid, 364.2 mm3, valid=True"
+  },
+  {
+   "section": "ring_j_soft",
+   "name": "ring_j_soft: overhang <= 45 deg or bridge <= 10 mm",
+   "ok": true,
+   "measured": "none"
+  },
+  {
+   "section": "ring_j_soft",
+   "name": "ring_j_soft: free height less the stop's spring stack",
+   "ok": true,
+   "measured": "0.150 mm (range 0.14..0.16)"
+  },
+  {
+   "section": "ring_j_soft",
+   "name": "ring_j_soft: strain at the stop, share",
+   "ok": true,
+   "measured": "0.037  (range 0.03..0.3)"
+  },
+  {
+   "section": "ring_j_soft",
+   "name": "ring_j_soft: bore over the ring bulged out",
+   "ok": true,
+   "measured": "2.243 mm (min 0.4)"
+  },
+  {
+   "section": "ring_j_soft",
+   "name": "ring_j_soft: ring bulged in over the shoulder",
+   "ok": true,
+   "measured": "0.751 mm (min 0.1)"
+  },
+  {
+   "section": "ring_j_std",
+   "name": "one solid",
+   "ok": true,
+   "measured": "1 solid, 371.6 mm3, valid=True"
+  },
+  {
+   "section": "ring_j_std",
+   "name": "ring_j_std: overhang <= 45 deg or bridge <= 10 mm",
+   "ok": true,
+   "measured": "none"
+  },
+  {
+   "section": "ring_j_std",
+   "name": "ring_j_std: free height less the stop's spring stack",
+   "ok": true,
+   "measured": "0.250 mm (range 0.24..0.26)"
+  },
+  {
+   "section": "ring_j_std",
+   "name": "ring_j_std: strain at the stop, share",
+   "ok": true,
+   "measured": "0.060  (range 0.03..0.3)"
+  },
+  {
+   "section": "ring_j_std",
+   "name": "ring_j_std: bore over the ring bulged out",
+   "ok": true,
+   "measured": "2.139 mm (min 0.4)"
+  },
+  {
+   "section": "ring_j_std",
+   "name": "ring_j_std: ring bulged in over the shoulder",
+   "ok": true,
+   "measured": "0.581 mm (min 0.1)"
+  },
+  {
+   "section": "ring_j_firm",
+   "name": "one solid",
+   "ok": true,
+   "measured": "1 solid, 378.9 mm3, valid=True"
+  },
+  {
+   "section": "ring_j_firm",
+   "name": "ring_j_firm: overhang <= 45 deg or bridge <= 10 mm",
+   "ok": true,
+   "measured": "none"
+  },
+  {
+   "section": "ring_j_firm",
+   "name": "ring_j_firm: free height less the stop's spring stack",
+   "ok": true,
+   "measured": "0.350 mm (range 0.34..0.36)"
+  },
+  {
+   "section": "ring_j_firm",
+   "name": "ring_j_firm: strain at the stop, share",
+   "ok": true,
+   "measured": "0.082  (range 0.03..0.3)"
+  },
+  {
+   "section": "ring_j_firm",
+   "name": "ring_j_firm: bore over the ring bulged out",
+   "ok": true,
+   "measured": "2.036 mm (min 0.4)"
+  },
+  {
+   "section": "ring_j_firm",
+   "name": "ring_j_firm: ring bulged in over the shoulder",
+   "ok": true,
+   "measured": "0.407 mm (min 0.1)"
+  },
+  {
+   "section": "ring_j3_soft",
+   "name": "one solid",
+   "ok": true,
+   "measured": "1 solid, 293.8 mm3, valid=True"
+  },
+  {
+   "section": "ring_j3_soft",
+   "name": "ring_j3_soft: overhang <= 45 deg or bridge <= 10 mm",
+   "ok": true,
+   "measured": "none"
+  },
+  {
+   "section": "ring_j3_soft",
+   "name": "ring_j3_soft: free height less the stop's spring stack",
+   "ok": true,
+   "measured": "0.150 mm (range 0.14..0.16)"
+  },
+  {
+   "section": "ring_j3_soft",
+   "name": "ring_j3_soft: strain at the stop, share",
+   "ok": true,
+   "measured": "0.035  (range 0.03..0.3)"
+  },
+  {
+   "section": "ring_j3_soft",
+   "name": "ring_j3_soft: bore over the ring bulged out",
+   "ok": true,
+   "measured": "3.278 mm (min 0.4)"
+  },
+  {
+   "section": "ring_j3_soft",
+   "name": "ring_j3_soft: ring bulged in over the shoulder",
+   "ok": true,
+   "measured": "0.820 mm (min 0.1)"
+  },
+  {
+   "section": "ring_j3_std",
+   "name": "one solid",
+   "ok": true,
+   "measured": "1 solid, 299.0 mm3, valid=True"
+  },
+  {
+   "section": "ring_j3_std",
+   "name": "ring_j3_std: overhang <= 45 deg or bridge <= 10 mm",
+   "ok": true,
+   "measured": "none"
+  },
+  {
+   "section": "ring_j3_std",
+   "name": "ring_j3_std: free height less the stop's spring stack",
+   "ok": true,
+   "measured": "0.250 mm (range 0.24..0.26)"
+  },
+  {
+   "section": "ring_j3_std",
+   "name": "ring_j3_std: strain at the stop, share",
+   "ok": true,
+   "measured": "0.057  (range 0.03..0.3)"
+  },
+  {
+   "section": "ring_j3_std",
+   "name": "ring_j3_std: bore over the ring bulged out",
+   "ok": true,
+   "measured": "3.196 mm (min 0.4)"
+  },
+  {
+   "section": "ring_j3_std",
+   "name": "ring_j3_std: ring bulged in over the shoulder",
+   "ok": true,
+   "measured": "0.699 mm (min 0.1)"
+  },
+  {
+   "section": "ring_j3_firm",
+   "name": "one solid",
+   "ok": true,
+   "measured": "1 solid, 304.1 mm3, valid=True"
+  },
+  {
+   "section": "ring_j3_firm",
+   "name": "ring_j3_firm: overhang <= 45 deg or bridge <= 10 mm",
+   "ok": true,
+   "measured": "none"
+  },
+  {
+   "section": "ring_j3_firm",
+   "name": "ring_j3_firm: free height less the stop's spring stack",
+   "ok": true,
+   "measured": "0.350 mm (range 0.34..0.36)"
+  },
+  {
+   "section": "ring_j3_firm",
+   "name": "ring_j3_firm: strain at the stop, share",
+   "ok": true,
+   "measured": "0.078  (range 0.03..0.3)"
+  },
+  {
+   "section": "ring_j3_firm",
+   "name": "ring_j3_firm: bore over the ring bulged out",
+   "ok": true,
+   "measured": "3.116 mm (min 0.4)"
+  },
+  {
+   "section": "ring_j3_firm",
+   "name": "ring_j3_firm: ring bulged in over the shoulder",
+   "ok": true,
+   "measured": "0.575 mm (min 0.1)"
+  },
+  {
+   "section": "ring_seam_soft",
+   "name": "one solid",
+   "ok": true,
+   "measured": "1 solid, 144.7 mm3, valid=True"
+  },
+  {
+   "section": "ring_seam_soft",
+   "name": "ring_seam_soft: overhang <= 45 deg or bridge <= 10 mm",
+   "ok": true,
+   "measured": "none"
+  },
+  {
+   "section": "ring_seam_soft",
+   "name": "ring_seam_soft: free height less the stop's spring stack",
+   "ok": true,
+   "measured": "0.700 mm (range 0.69..0.71)"
+  },
+  {
+   "section": "ring_seam_soft",
+   "name": "ring_seam_soft: strain at the stop, share",
+   "ok": true,
+   "measured": "0.138  (range 0.03..0.3)"
+  },
+  {
+   "section": "ring_seam_soft",
+   "name": "ring_seam_soft: bore over the ring bulged out",
+   "ok": true,
+   "measured": "5.915 mm (min 0.4)"
+  },
+  {
+   "section": "ring_seam_soft",
+   "name": "ring_seam_soft: ring bulged in over the shoulder",
+   "ok": true,
+   "measured": "1.333 mm (min 0.1)"
+  },
+  {
+   "section": "ring_seam_std",
+   "name": "one solid",
+   "ok": true,
+   "measured": "1 solid, 147.0 mm3, valid=True"
+  },
+  {
+   "section": "ring_seam_std",
+   "name": "ring_seam_std: overhang <= 45 deg or bridge <= 10 mm",
+   "ok": true,
+   "measured": "none"
+  },
+  {
+   "section": "ring_seam_std",
+   "name": "ring_seam_std: free height less the stop's spring stack",
+   "ok": true,
+   "measured": "0.850 mm (range 0.84..0.86)"
+  },
+  {
+   "section": "ring_seam_std",
+   "name": "ring_seam_std: strain at the stop, share",
+   "ok": true,
+   "measured": "0.163  (range 0.03..0.3)"
+  },
+  {
+   "section": "ring_seam_std",
+   "name": "ring_seam_std: bore over the ring bulged out",
+   "ok": true,
+   "measured": "5.855 mm (min 0.4)"
+  },
+  {
+   "section": "ring_seam_std",
+   "name": "ring_seam_std: ring bulged in over the shoulder",
+   "ok": true,
+   "measured": "1.252 mm (min 0.1)"
+  },
+  {
+   "section": "ring_seam_firm",
+   "name": "one solid",
+   "ok": true,
+   "measured": "1 solid, 149.2 mm3, valid=True"
+  },
+  {
+   "section": "ring_seam_firm",
+   "name": "ring_seam_firm: overhang <= 45 deg or bridge <= 10 mm",
+   "ok": true,
+   "measured": "none"
+  },
+  {
+   "section": "ring_seam_firm",
+   "name": "ring_seam_firm: free height less the stop's spring stack",
+   "ok": true,
+   "measured": "1.000 mm (range 0.99..1.01)"
+  },
+  {
+   "section": "ring_seam_firm",
+   "name": "ring_seam_firm: strain at the stop, share",
+   "ok": true,
+   "measured": "0.186  (range 0.03..0.3)"
+  },
+  {
+   "section": "ring_seam_firm",
+   "name": "ring_seam_firm: bore over the ring bulged out",
+   "ok": true,
+   "measured": "5.796 mm (min 0.4)"
+  },
+  {
+   "section": "ring_seam_firm",
+   "name": "ring_seam_firm: ring bulged in over the shoulder",
+   "ok": true,
+   "measured": "1.170 mm (min 0.1)"
+  },
+  {
+   "section": "mates",
+   "name": "M5: screw at its stop in the insert, clash (4 slices)",
+   "ok": true,
+   "measured": "0 mm2 (max 0.0001)"
+  },
+  {
+   "section": "mates",
+   "name": "M5: radial thread overlap, share of the basic depth",
+   "ok": true,
+   "measured": "0.538  (min 0.5)"
+  },
+  {
+   "section": "mates",
+   "name": "M5: insert outside its hole (ribs only)",
+   "ok": true,
+   "measured": "3.449 mm3 (range 0.5022..7.533)"
+  },
+  {
+   "section": "mates",
+   "name": "M6: screw at its stop in the insert, clash (4 slices)",
+   "ok": true,
+   "measured": "0 mm2 (max 0.0001)"
+  },
+  {
+   "section": "mates",
+   "name": "M6: radial thread overlap, share of the basic depth",
+   "ok": true,
+   "measured": "0.630  (min 0.5)"
+  },
+  {
+   "section": "mates",
+   "name": "M6: insert outside its hole (ribs only)",
+   "ok": true,
+   "measured": "4.502 mm3 (range 0.6588..9.882)"
+  },
+  {
+   "section": "plate_a1mini_petg",
+   "name": "plate_a1mini_petg: nearest part to the bed edge",
+   "ok": true,
+   "measured": "6.000 mm (min 5.99)"
+  },
+  {
+   "section": "plate_a1mini_petg",
+   "name": "plate_a1mini_petg: footprints that overlap",
+   "ok": true,
+   "measured": "0"
+  },
+  {
+   "section": "plate_a1mini_petg",
+   "name": "plate_a1mini_petg: every part on Z = 0",
+   "ok": true,
+   "measured": "yes"
+  },
+  {
+   "section": "plate_a1mini_tpu95a",
+   "name": "plate_a1mini_tpu95a: nearest part to the bed edge",
+   "ok": true,
+   "measured": "6.000 mm (min 5.99)"
+  },
+  {
+   "section": "plate_a1mini_tpu95a",
+   "name": "plate_a1mini_tpu95a: footprints that overlap",
+   "ok": true,
+   "measured": "0"
+  },
+  {
+   "section": "plate_a1mini_tpu95a",
+   "name": "plate_a1mini_tpu95a: every part on Z = 0",
+   "ok": true,
+   "measured": "yes"
+  },
+  {
+   "section": "export screw_m5_l35",
+   "name": "STEP round trip volume",
+   "ok": true,
+   "measured": "2.96e-08 (max 5e-3)"
+  },
+  {
+   "section": "export screw_m5_l35",
+   "name": "3MF read back volume",
+   "ok": true,
+   "measured": "2.74e-03 (max 1e-2)"
+  },
+  {
+   "section": "export screw_m6_l20",
+   "name": "STEP round trip volume",
+   "ok": true,
+   "measured": "1.17e-06 (max 5e-3)"
+  },
+  {
+   "section": "export screw_m6_l20",
+   "name": "3MF read back volume",
+   "ok": true,
+   "measured": "3.07e-03 (max 1e-2)"
+  },
+  {
+   "section": "export screw_m6_l40",
+   "name": "STEP round trip volume",
+   "ok": true,
+   "measured": "9.53e-07 (max 5e-3)"
+  },
+  {
+   "section": "export screw_m6_l40",
+   "name": "3MF read back volume",
+   "ok": true,
+   "measured": "2.46e-03 (max 1e-2)"
+  },
+  {
+   "section": "export screw_camera",
+   "name": "STEP round trip volume",
+   "ok": true,
+   "measured": "4.33e-06 (max 5e-3)"
+  },
+  {
+   "section": "export screw_camera",
+   "name": "3MF read back volume",
+   "ok": true,
+   "measured": "7.12e-03 (max 1e-2)"
+  },
+  {
+   "section": "export insert_m5",
+   "name": "STEP round trip volume",
+   "ok": true,
+   "measured": "2.94e-09 (max 5e-3)"
+  },
+  {
+   "section": "export insert_m5",
+   "name": "3MF read back volume",
+   "ok": true,
+   "measured": "6.05e-03 (max 1e-2)"
+  },
+  {
+   "section": "export insert_m6",
+   "name": "STEP round trip volume",
+   "ok": true,
+   "measured": "5.07e-09 (max 5e-3)"
+  },
+  {
+   "section": "export insert_m6",
+   "name": "3MF read back volume",
+   "ok": true,
+   "measured": "4.03e-03 (max 1e-2)"
+  },
+  {
+   "section": "export washer_m8",
+   "name": "STEP round trip volume",
+   "ok": true,
+   "measured": "2.22e-14 (max 5e-3)"
+  },
+  {
+   "section": "export washer_m8",
+   "name": "3MF read back volume",
+   "ok": true,
+   "measured": "1.66e-03 (max 1e-2)"
+  },
+  {
+   "section": "export washer_m6_large",
+   "name": "STEP round trip volume",
+   "ok": true,
+   "measured": "2.21e-14 (max 5e-3)"
+  },
+  {
+   "section": "export washer_m6_large",
+   "name": "3MF read back volume",
+   "ok": true,
+   "measured": "1.66e-03 (max 1e-2)"
+  },
+  {
+   "section": "export ring_j_soft",
+   "name": "STEP round trip volume",
+   "ok": true,
+   "measured": "2.18e-14 (max 5e-3)"
+  },
+  {
+   "section": "export ring_j_soft",
+   "name": "3MF read back volume",
+   "ok": true,
+   "measured": "1.55e-03 (max 1e-2)"
+  },
+  {
+   "section": "export ring_j_std",
+   "name": "STEP round trip volume",
+   "ok": true,
+   "measured": "2.31e-14 (max 5e-3)"
+  },
+  {
+   "section": "export ring_j_std",
+   "name": "3MF read back volume",
+   "ok": true,
+   "measured": "1.45e-03 (max 1e-2)"
+  },
+  {
+   "section": "export ring_j_firm",
+   "name": "STEP round trip volume",
+   "ok": true,
+   "measured": "5.93e-14 (max 5e-3)"
+  },
+  {
+   "section": "export ring_j_firm",
+   "name": "3MF read back volume",
+   "ok": true,
+   "measured": "1.44e-03 (max 1e-2)"
+  },
+  {
+   "section": "export ring_j3_soft",
+   "name": "STEP round trip volume",
+   "ok": true,
+   "measured": "6.38e-15 (max 5e-3)"
+  },
+  {
+   "section": "export ring_j3_soft",
+   "name": "3MF read back volume",
+   "ok": true,
+   "measured": "1.52e-03 (max 1e-2)"
+  },
+  {
+   "section": "export ring_j3_std",
+   "name": "STEP round trip volume",
+   "ok": true,
+   "measured": "1.77e-14 (max 5e-3)"
+  },
+  {
+   "section": "export ring_j3_std",
+   "name": "3MF read back volume",
+   "ok": true,
+   "measured": "1.39e-03 (max 1e-2)"
+  },
+  {
+   "section": "export ring_j3_firm",
+   "name": "STEP round trip volume",
+   "ok": true,
+   "measured": "1.76e-14 (max 5e-3)"
+  },
+  {
+   "section": "export ring_j3_firm",
+   "name": "3MF read back volume",
+   "ok": true,
+   "measured": "1.36e-03 (max 1e-2)"
+  },
+  {
+   "section": "export ring_seam_soft",
+   "name": "STEP round trip volume",
+   "ok": true,
+   "measured": "8.97e-14 (max 5e-3)"
+  },
+  {
+   "section": "export ring_seam_soft",
+   "name": "3MF read back volume",
+   "ok": true,
+   "measured": "1.51e-03 (max 1e-2)"
+  },
+  {
+   "section": "export ring_seam_std",
+   "name": "STEP round trip volume",
+   "ok": true,
+   "measured": "9.82e-14 (max 5e-3)"
+  },
+  {
+   "section": "export ring_seam_std",
+   "name": "3MF read back volume",
+   "ok": true,
+   "measured": "1.24e-03 (max 1e-2)"
+  },
+  {
+   "section": "export ring_seam_firm",
+   "name": "STEP round trip volume",
+   "ok": true,
+   "measured": "9.93e-14 (max 5e-3)"
+  },
+  {
+   "section": "export ring_seam_firm",
+   "name": "3MF read back volume",
+   "ok": true,
+   "measured": "9.65e-04 (max 1e-2)"
+  },
+  {
+   "section": "export plate_a1mini_petg",
+   "name": "3MF read back volume",
+   "ok": true,
+   "measured": "2.26e-03 (max 1e-2)"
+  },
+  {
+   "section": "export plate_a1mini_tpu95a",
+   "name": "3MF read back volume",
+   "ok": true,
+   "measured": "1.41e-03 (max 1e-2)"
+  }
+ ]
+}
