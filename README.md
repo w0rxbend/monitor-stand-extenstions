@@ -194,6 +194,7 @@ After the coupons:
 | `uv run python -m holder` | Check, then write `exports/` and line previews in `out/` |
 | `uv run python -m holder --bom` | Print the hardware table |
 | `uv run python -m holder.hardware` | Check, then write the printed hardware and A1 mini plates to `exports/additional-items/` |
+| `uv run python -m holder.pads` | Check, then write the TPU desk pads (75 × 45, Ø50, Ø70) to `exports/desk-pads/` |
 | `uv run pytest` | Every check, the negative cases, and the README BOM |
 | `uv run ruff check src tests tools` | Lint |
 | `uv run --with pillow python tools/render/meshes.py` | Cycles renders into `docs/renders` (needs flatpak `org.blender.Blender` 5.2) |
