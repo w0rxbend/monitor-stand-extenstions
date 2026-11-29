@@ -50,6 +50,7 @@ from holder.params import (
     INSERT_SHEAR_LIMIT,
     INSERT_SINK,
     LEAD_IN,
+    SHOULDER_CLEAR,
     Insert,
     Screw,
     Washer,
@@ -62,7 +63,7 @@ OVERHANG_TOL = 0.5
 BRIDGE_SPAN = 10.0
 BED_Z = 0.05
 SMALL_HOLE_R = 3.25  # estimated: a horizontal hole up to 6.5 mm prints round with a
-# small sag on top; a heat-set insert hole must be round, so M5 insert holes rely on this
+# small sag on top; a heat-set insert hole must be round, so M3 insert holes rely on this
 MODEL_GAP = 0.02  # bought parts sit this far off their seat so touching faces read as zero
 PROBE_SLACK = 0.01  # a wall probe stops this short of the minimum, so equality passes
 CONTACT_T = 0.05  # thickness of a bearing-area probe sunk into the seat
@@ -230,11 +231,13 @@ def ring_probe(
 
 @dataclass(frozen=True)
 class SeatedInsert:
-    """A heat-set insert pressed in along `axis` from `face` (a point on the part face).
+    """`count` heat-set inserts pressed in one behind the other along `axis` from `face`
+    (a point on the part face). Press them on one screw so their threads stay in line.
 
-    The insert top sits INSERT_SINK below the face, so a shoulder that stops on it lands
-    on brass. The blind hole runs `tip_room` past the insert. A hole that lies across the
-    print layers gets a 45 degree roof toward `tip` (print-up).
+    The top insert sits INSERT_SINK below the face, in a counterbore that clears the
+    loose-insert column, so the column lands on brass. The blind hole runs `tip_room`
+    past the last insert. A hole that lies across the print layers gets a 45 degree roof
+    toward `tip` (print-up).
     """
 
     label: str
@@ -243,14 +246,19 @@ class SeatedInsert:
     axis: Vector  # into the part
     tip_room: float = 0.5
     tip: Vector | None = None
+    count: int = 1
 
     @property
     def top(self) -> Vector:
         return self.face + self.axis * INSERT_SINK
 
     @property
+    def length(self) -> float:
+        return self.count * self.insert.length
+
+    @property
     def depth(self) -> float:
-        return INSERT_SINK + self.insert.length + self.tip_room
+        return INSERT_SINK + self.length + self.tip_room
 
     def _bore(self, diameter: float, length: float, origin: Vector) -> Part:
         if self.tip is None:
@@ -258,33 +266,41 @@ class SeatedInsert:
         return teardrop_rod(diameter, length, origin, self.axis, self.tip)
 
     def cutters(self) -> list[Part]:
+        """The hole and its mouth: a counterbore over the knurl, which also leads it in."""
+        mouth = self.insert.outer_d + SHOULDER_CLEAR
         return [self._bore(self.insert.hole_d, self.depth + 1, self.face - self.axis),
-                lead_in(self.insert.hole_d, self.face, self.axis)]
+                self._bore(mouth, INSERT_SINK + 1, self.face - self.axis)]
 
-    def solid(self) -> Part:
-        """The insert as pressed: knurl diameter, thread minor bore (the screw overlaps it)."""
-        body = rod(self.insert.outer_d, self.insert.length, self.top, self.axis)
-        return body - rod(self.insert.minor_d, self.insert.length + 2, self.top - self.axis,
-                          self.axis)
+    def solids(self) -> list[Part]:
+        """Each insert as pressed: knurl diameter, thread minor bore (the screw overlaps it)."""
+        return [insert_solid(self.insert, self.top + self.axis * (k * self.insert.length),
+                             self.axis) for k in range(self.count)]
 
     def wall_probe(self, start: float = 0.0) -> Part:
         return ring_probe(self.top, self.axis, self.insert.outer_d / 2, self.insert.wall_min,
-                          start, self.insert.length)
+                          start, self.length)
 
     def checks(self, part: Part, wall_from: float = 0.0) -> list[Check]:
-        """Maker's wall round the knurl (from `wall_from` below the insert top), and a blind
-        hole deep enough for the insert and its tip room. A through hole fails."""
+        """Maker's wall round the knurls (from `wall_from` below the top insert), and a
+        blind hole deep enough for the inserts and their tip room. A through hole fails."""
         rows = [encloses(part, self.wall_probe(wall_from),
                          f"{self.label} insert wall >= {self.insert.wall_min:g}")]
         depth = first_hit(part, self.top + self.axis * 0.5, self.axis) + 0.5 + INSERT_SINK
         rows.append(within(f"{self.label} insert hole depth (blind)", depth,
-                           INSERT_SINK + self.insert.length + 0.3, self.depth + 0.05))
+                           INSERT_SINK + self.length + 0.3, self.depth + 0.05))
         return rows
 
 
-def insert_shear_row(name: str, insert: Insert, force: float) -> Check:
-    """Pull-out load spread over the knurl cylinder, against INSERT_SHEAR_LIMIT."""
-    area = 3.141592653589793 * insert.outer_d * insert.length
+def insert_solid(insert: Insert, top: Vector, axis: Vector, length: float | None = None) -> Part:
+    """One insert from `top` along `axis`: knurl diameter, thread minor bore."""
+    length = insert.length if length is None else length
+    body = rod(insert.outer_d, length, top, axis)
+    return body - rod(insert.minor_d, length + 2, top - axis, axis)
+
+
+def insert_shear_row(name: str, insert: Insert, force: float, count: int = 1) -> Check:
+    """Pull-out load spread over `count` knurl cylinders, against INSERT_SHEAR_LIMIT."""
+    area = count * 3.141592653589793 * insert.outer_d * insert.length
     return at_most(f"{name} insert pull-out shear at {force:g} N", force / area,
                    INSERT_SHEAR_LIMIT, "MPa")
 

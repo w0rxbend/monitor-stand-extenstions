@@ -65,15 +65,16 @@ def test_a_plate_under_the_battery_door_is_caught(spec: Params) -> None:
     assert intersection_volume(door, built.items["arm_head"].part) <= 1e-6
 
 
-def test_a_shoulder_too_short_flattens_the_springs(spec: Params) -> None:
+def test_a_column_too_short_crushes_the_ring(spec: Params) -> None:
     stop = arm.joint_stop("J2")
     with pytest.raises(ValueError):
         stop.force(stop.clamped + 1.5, stop.l1)
 
 
-def test_every_knob_is_the_same_part(spec: Params) -> None:
+def test_every_joint_knob_is_the_same_part(spec: Params) -> None:
     built = hero(spec)
-    knobs = [item.part for name, item in built.items.items() if name.endswith(" knob")]
-    assert len(knobs) == 4
+    knobs = [item.part for name, item in built.items.items()
+             if name.endswith(" knob") and not name.startswith("pivot")]
+    assert len(knobs) == 3
     volumes = {round(knob.volume, 3) for knob in knobs}
     assert len(volumes) == 1

@@ -1,16 +1,18 @@
 """The finished device on the column, every bought part a solid, clamped at liner contact.
 
 Order of assembly (the access checks use these steps):
-1. Press the four M5 inserts into collar_front's seam faces, the M6 inserts into arm_base
-   (pivot face), arm_link (both ends) and arm_tip (end B). Melt each shoulder screw's
-   knurled head into a knob.
+1. Press the M3 inserts, two behind one another on one screw so the threads line up:
+   into collar_front's seam faces, arm_base (pivot face), arm_link (both ends) and
+   arm_tip (end B). On each stop screw thread an 8 mm washer and three loose inserts up
+   to the head. Melt the joint and pivot screw heads into their knobs.
 2. Snap the liners into both shells.
-3. Close the shells round the column. From the back, each seam stop: seat washer, six
-   flat springs, M5 shoulder screw; turn with a 3 mm key until it stops. Press in the
+3. Close the shells round the column. From the back, each seam stop: TPU ring, then the
+   screw with its washer and column; turn with a 2 mm key until it stops. Press in the
    TPU caps (step 4 in the access checks, after the keys).
-4. Pan pivot: pedestal on the collar's back; from below, seat washer, five springs, head
-   washer and the knob with its screw; turn until it stops.
-5. J1, J2, J3 the same way, with the TPU ring in J3. Knobs on -X, -X, +X.
+4. Pan pivot: pedestal on the collar's back; from below, TPU ring and the long pivot knob
+   with its screw; turn until it stops.
+5. J1, J2, J3 the same way with the short knobs, and the friction ring in J3. Knobs on
+   -X, -X, +X.
 6. Camera on the platform; 1/4"-20 screw and its washer from below.
 
 Stops and stacks are measured here by rays on the placed solids. Loads use the payload at
@@ -50,7 +52,7 @@ from holder.common import (
 )
 from holder.params import (
     CAMERA_HAND_NM,
-    INSERT_M6,
+    INSERT_M3,
     MU_PETG,
     MU_TPU,
     PETG_UTS,
@@ -156,7 +158,9 @@ def printed_parts(spec: Params) -> dict[str, Part]:
         "liner_front": liner_front, "liner_back": liner_back,
         "arm_base": arm.build_base(spec), "arm_link": arm.build_link(spec),
         "arm_tip": arm.build_tip(spec), "arm_head": arm.build_head(spec),
-        "knob": arm.build_knob(spec), "j3_ring": arm.build_ring(spec),
+        "knob": arm.build_knob(spec), "pivot_knob": arm.build_pivot_knob(spec),
+        "j3_ring": arm.build_ring(spec), "joint_ring": arm.build_joint_ring(spec),
+        "seam_ring": collar.build_seam_ring(),
         **{cap.label: cap for cap in collar.seam_caps(spec)},
     }
 
@@ -192,15 +196,23 @@ def hero(spec: Params) -> Hero:
 
 def _insert(built: Hero, name: str, seated, host: str, location: Location, chain: str,
             step: int) -> None:
+    """The seated inserts: `name` is the top one, the others `name 2`, `name 3`."""
     insert = seated.insert
-    built.add(name, Item(location * seated.solid(), "brass", step, chain,
-                         bom=_bought(insert.name, insert.standard, insert.source)))
-    built.intended.add(frozenset((name, host)))  # the knurl melts into the hole wall
+    for k, solid in enumerate(seated.solids()):
+        label = name if k == 0 else f"{name} {k + 1}"
+        built.add(label, Item(location * solid, "brass", step, chain,
+                              bom=_bought(insert.name, insert.standard, insert.source)))
+        built.intended.add(frozenset((label, host)))  # the knurl melts into the hole wall
+
+
+def _seated_names(stop: Placed, insert: str) -> list[str]:
+    return [insert if k == 0 else f"{insert} {k + 1}" for k in range(stop.spec.seated)]
 
 
 def _stop_hardware(built: Hero, spec: Params, name: str, stop: Placed, chain: str,
                    step: int, insert: str, knob: Part | None, grip_from: float = 0.0) -> None:
-    """Screw, washers, springs, and the knob that holds the screw head (M6 stops).
+    """Screw, washer, loose-insert column, TPU ring, and the knob that holds the screw
+    head (joint and pivot stops).
 
     Finger room is checked round the outer GRIP_SHARE of the knob, or from `grip_from`
     past its rim where the knob sits in a recess.
@@ -208,24 +220,29 @@ def _stop_hardware(built: Hero, spec: Params, name: str, stop: Placed, chain: st
     parts = stop.spec
     screw = f"{name} screw"
     built.add(screw, Item(stop.screw_solid(), "black_steel", step, chain,
-                          bom=_bought(f"{parts.screw.name}, l1 {parts.l1:g}",
+                          bom=_bought(f"{parts.screw.name}, {parts.length:g} mm",
                                       parts.screw.standard, parts.screw.source)))
-    built.intended.add(frozenset((screw, insert)))
-    for label, washer, solid in stop.washer_solids():
-        built.add(f"{name} {label}", Item(solid, "steel", step, chain,
-                                          bom=_bought(washer.name, washer.standard,
-                                                      washer.source)))
-    for k, solid in enumerate(stop.spring_solids()):
-        built.add(f"{name} spring {k + 1}", Item(solid, "steel", step, chain, bom=_bought(
-            parts.spring.name, parts.spring.standard, parts.spring.source)))
+    for seated in _seated_names(stop, insert):
+        built.intended.add(frozenset((screw, seated)))
+    washer = parts.washer
+    built.add(f"{name} washer", Item(stop.washer_solid(), "steel", step, chain,
+                                     bom=_bought(washer.name, washer.standard, washer.source)))
+    loose = parts.insert
+    for k, solid in enumerate(stop.column_solids()):
+        label = f"{name} column {k + 1}"
+        built.add(label, Item(solid, "brass", step, chain,
+                              bom=_bought(f"{loose.name} (loose, the shoulder)",
+                                          loose.standard, loose.source)))
+        built.intended.add(frozenset((screw, label)))  # threaded onto the screw
+    built.add(f"{name} ring", Item(stop.ring_solid(), "tpu", step, chain, printed=True))
     if knob is None:
         return
     rim = stop.head_under + stop.axis * arm.knob_skirt()  # the knob holds the head
     turn = Plane(origin=rim, x_dir=_perpendicular(stop.axis), z_dir=-stop.axis).location
     knob_name = f"{name} knob"
     built.add(knob_name, Item(_placed(knob, turn), "petg", step, chain, printed=True))
-    built.intended.add(frozenset((screw, knob_name)))  # the knurled head is melted in
-    reach, height = arm.knob_d(spec) / 2, arm.knob_height()
+    built.intended.add(frozenset((screw, knob_name)))  # the head is melted in
+    reach, height = arm.knob_d(spec) / 2, knob.bounding_box().size.Z
     start = rim - stop.axis * max(grip_from, height * (1 - GRIP_SHARE))
     length = height - (start - rim).length
     hand = rod(2 * (reach + FINGER), length, start, -stop.axis)
@@ -247,8 +264,8 @@ def _seam(built: Hero, spec: Params) -> None:
         _insert(built, insert, seated, "collar_front", front_at, "fixed", 1)
         _stop_hardware(built, spec, name, stop, "fixed", 3, insert, None)
         built.stops[name] = (stop, "collar_back", "collar_front", insert)
-        key = rod(stop.spec.screw.key + 1.0, KEY_ROD, stop.head_under - stop.axis * 1.0,
-                  -stop.axis)
+        key = rod(stop.spec.screw.key + 1.0, KEY_ROD,
+                  stop.head_under - stop.axis * (stop.spec.head_k * 0.8 - 0.5), -stop.axis)
         built.rods.append((f"{name} screw", key, 3, {insert}))
 
 
@@ -276,11 +293,12 @@ def _arm(built: Hero, spec: Params, parts: dict[str, Part]) -> None:
     built.add("j3_ring", Item(_placed(parts["j3_ring"], ring_at), "tpu", 5, "tip",
                               printed=True))
     knob = parts["knob"]
-    pivot = Placed(arm.pivot_stop(), Vector(0, pivot_world(spec).Y, collar.pivot_seat_z(spec)),
+    pivot = Placed(arm.pivot_stop(), Vector(0, pivot_world(spec).Y, arm.pivot_seat_z(spec)),
                    Z)
     _insert(built, "pivot insert", arm.pivot_insert(), "arm_base", base_at, "base", 1)
     recessed = pivot.head_under.Z + arm.knob_skirt() + 0.3  # rim to the collar bottom
-    _stop_hardware(built, spec, "pivot", pivot, "fixed", 4, "pivot insert", knob, recessed)
+    _stop_hardware(built, spec, "pivot", pivot, "fixed", 4, "pivot insert",
+                   parts["pivot_knob"], recessed)
     built.stops["pivot"] = (pivot, "collar_back", "arm_base", "pivot insert")
     a_insert, b_insert = arm.link_inserts(spec, ("A", "B"))
     _insert(built, "J1 insert", a_insert, "arm_link", link_at, "link", 1)
@@ -435,7 +453,7 @@ def arm_spread(name: str) -> float:
 def _seam_rows(spec: Params, name: str, stop: Placed, near: Part, far: Part, insert: Part,
                need: float, why: str) -> list[Check]:
     """The seam stop sits at liner contact. The column may run column_tol large or small,
-    and the ribs crush up to seam_crush while they creep: the springs cover it all."""
+    and the ribs crush up to seam_crush while they creep: the ring covers it all."""
     clamped = stop.measured_clamped(near, insert)
     design = stop.spec.clamped
     rows = [within(f"{name}: seat to insert top at liner contact", clamped, design - 0.05,
@@ -720,7 +738,7 @@ def pan_drag_row(spec: Params) -> Check:
     """Torque to pan the arm with the pivot stopped: friction on the pivot face."""
     low, _nominal, _high = arm.pivot_stop().band(arm.pivot_stop().clamped,
                                                  arm_spread("pivot"))
-    mean = (arm.foot_r(spec) + INSERT_M6.hole_d / 2) / 2
+    mean = (arm.foot_r(spec) + INSERT_M3.hole_d / 2) / 2
     return Check("pan drag with the pivot stopped (estimated mu 0.2)", True,
                  f"{MU_PETG * low * mean / 1000:.2f} Nm at the least stop force")
 

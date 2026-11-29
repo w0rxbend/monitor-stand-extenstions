@@ -30,7 +30,7 @@ from holder.form import (
     soft_outline,
     soft_rect,
 )
-from holder.params import INSERT_M6, SHOULDER_M6, SPRING_B16, WASHER_M8, Params
+from holder.params import CSK_M3, INSERT_M3, JOINT_RING, TPU_E, WASHER_M3, Params
 from holder.stops import Placed, StopSpec
 
 
@@ -88,39 +88,43 @@ def _nut_block() -> Box:
 
 
 def test_insert_hole_must_be_blind_and_walled() -> None:
-    insert = SeatedInsert("t", INSERT_M6, Vector(0, 0, 30), Vector(0, 0, -1))
+    insert = SeatedInsert("t", INSERT_M3, Vector(0, 0, 30), Vector(0, 0, -1), count=2)
     block = _nut_block()
     for cutter in insert.cutters():
         block -= cutter
     assert all(row.ok for row in insert.checks(block))
     through = block - box_from(-1, -1, -1, 1, 1, 31)  # opens the floor
     assert not insert.checks(through)[1].ok
-    thin = block - box_from(4.5, -2, 10, 9, 2, 25)  # into the 3.3 mm maker wall
+    thin = block - box_from(3.0, -2, 10, 9, 2, 25)  # into the 1.6 mm maker wall
     assert not insert.checks(thin)[0].ok
 
 
-def _stop(l1: float) -> StopSpec:
-    return StopSpec("t", SHOULDER_M6, SPRING_B16, 5, WASHER_M8, WASHER_M8, INSERT_M6, 0.6, l1)
+def _stop() -> StopSpec:
+    return StopSpec("t", CSK_M3, 30.0, 3, JOINT_RING, WASHER_M3, INSERT_M3, 2, 0.8)
 
 
-def test_spring_force_follows_the_published_table() -> None:
-    assert SPRING_B16.force(0.75 * SPRING_B16.h0) == pytest.approx(410.0)
-    assert SPRING_B16.force(0.625 * SPRING_B16.h0) == pytest.approx(357.0)
+def test_ring_force_is_linear_and_refuses_past_h0() -> None:
+    half = JOINT_RING.h0 / 2
+    assert JOINT_RING.force(half) == pytest.approx(TPU_E * JOINT_RING.area * half
+                                                   / JOINT_RING.free_height)
+    assert JOINT_RING.force(2 * half) == pytest.approx(2 * JOINT_RING.force(half))
     with pytest.raises(ValueError):
-        SPRING_B16.force(1.2 * SPRING_B16.h0)  # past flat
+        JOINT_RING.force(1.2 * JOINT_RING.h0)  # past h0
 
 
-def test_stop_force_is_set_by_geometry_and_a_short_shoulder_goes_flat() -> None:
-    stop = _stop(20.0)
+def test_stop_force_is_set_by_geometry_and_a_short_column_crushes_the_ring() -> None:
+    stop = _stop()
+    assert stop.l1 == pytest.approx(WASHER_M3.t + 3 * INSERT_M3.length)
+    assert stop.thread_b == pytest.approx(30.0 - stop.head_k - stop.l1)
     low, nominal, high = stop.band(stop.clamped, 0.15)
     assert low < nominal < high
-    assert nominal == pytest.approx(SPRING_B16.force(0.6 * SPRING_B16.h0))
+    assert nominal == pytest.approx(JOINT_RING.force(0.8 * JOINT_RING.h0))
     with pytest.raises(ValueError):
-        stop.force(stop.clamped + 2.0, stop.l1)  # 2 mm more PETG: the springs go flat
+        stop.force(stop.clamped + 2.0, stop.l1)  # 2 mm more PETG: past the ring's h0
 
 
-def test_shoulder_must_stop_on_brass() -> None:
-    stop = Placed(_stop(20.0), Vector(0, 0, 40), Vector(0, 0, -1))
+def test_column_must_stop_on_brass() -> None:
+    stop = Placed(_stop(), Vector(0, 0, 40), Vector(0, 0, -1))
     seated = stop.seated_insert()
     far = _nut_block()
     for cutter in seated.cutters():
@@ -198,8 +202,9 @@ def test_skin_profile_joins_are_g2_and_a_roll_too_big_is_refused() -> None:
 def test_bearing_and_insert_rows_fail_when_overloaded() -> None:
     assert bearing_row("t", 300, 145.6).ok
     assert not bearing_row("t", 700, 145.6).ok
-    assert insert_shear_row("t", INSERT_M6, 300).ok
-    assert not insert_shear_row("t", INSERT_M6, 450).ok
+    assert insert_shear_row("t", INSERT_M3, 80).ok
+    assert not insert_shear_row("t", INSERT_M3, 100).ok
+    assert insert_shear_row("t", INSERT_M3, 160, count=2).ok
 
 
 def test_first_hit_reads_the_face() -> None:
@@ -208,7 +213,7 @@ def test_first_hit_reads_the_face() -> None:
 
 @pytest.mark.parametrize("field, value", [("column_w", float("nan")), ("collar_h", -1.0),
                                           ("liner_t", 1.0), ("hero_angles", (70.0, 120.0, 0.0)),
-                                          ("rosette_r_in", 6.0)])
+                                          ("rosette_r_in", 3.0)])
 def test_params_reject_bad_values(field: str, value: object) -> None:
     with pytest.raises(ValueError):
         Params(**{field: value})

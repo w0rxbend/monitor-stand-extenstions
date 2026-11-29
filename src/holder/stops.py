@@ -1,19 +1,21 @@
-"""Spring-stop joints: one fastener rule for every joint of the device.
+"""Spring-stop joints: one fastener rule for every joint of the device, all of it M3.
 
-An ISO 7379 shoulder screw passes the near part and threads into a heat-set insert in the
-far part. Under its head sit a washer (M6 only), a stack of DIN 2093 disc springs in
-series, and a seat washer on the near part's PETG. Tightened, the shoulder's end lands on
-the insert's brass face: a positive stop. Past that point any extra torque closes a
-steel-and-brass loop, so the PETG and the insert only ever see the spring force.
+An M3 countersunk screw sits on an 8 mm washer. Under the washer, loose heat-set inserts
+threaded onto the screw make a brass column: the shoulder. A printed TPU 95A ring round
+the column is the spring. The screw threads into heat-set inserts pressed into the far
+part, two behind one another where the load needs it. Tightened, the column's end lands
+on the top insert's brass face: a positive stop. Past that point any extra torque closes
+a steel-and-brass loop, so the PETG and the inserts only ever see the ring's force.
 
-The spring force is set by geometry: shoulder length minus the washers and the clamped
-PETG gives the compressed stack height, and the published DIN 2093 table gives the force.
-"Turn until it stops" is the whole torque spec. The springs also follow PETG creep.
+The ring force is set by geometry: the column length minus the washer and the clamped
+PETG gives the ring's height at the stop, and TPU_E gives the force. "Turn until it
+stops" is the whole torque spec. The ring also follows PETG creep, but TPU takes a set
+of its own, so the force falls over time: the rows check the day-one band.
 """
 
 from dataclasses import dataclass
 
-from build123d import Axis, Part, Plane, Polygon, Vector, revolve
+from build123d import Align, Cone, Part, Plane, Pos, Vector
 
 from holder.common import (
     MODEL_GAP,
@@ -27,6 +29,7 @@ from holder.common import (
     first_hit,
     hex_prism,
     insert_shear_row,
+    insert_solid,
     plane_at,
     rod,
     void_open,
@@ -34,74 +37,100 @@ from holder.common import (
     within,
 )
 from holder.params import (
+    INSERT_LENGTH_TOL,
     INSERT_SINK,
     PRINT_TOL,
-    DiscSpring,
+    TPU_E,
     Insert,
-    ShoulderScrew,
+    Screw,
+    TpuRing,
     Washer,
 )
 
-FLAT_MARGIN = 0.95  # a spring past 0.95 h0 is close to flat: its force climbs fast
-SOFT_MARGIN = 0.15  # a spring under 0.15 h0 barely pushes
+FLAT_MARGIN = 0.95  # past 0.95 h0 the ring presses the PETG past its bearing limit
+SOFT_MARGIN = 0.15  # under 0.15 h0 the ring barely pushes
 
 
 @dataclass(frozen=True)
 class StopSpec:
-    """The parts of one stop and the deflection they are designed to sit at."""
+    """The parts of one stop and the ring deflection it is designed to sit at."""
 
     label: str
-    screw: ShoulderScrew
-    spring: DiscSpring
-    count: int
-    head_washer: Washer | None  # between head and springs; None: the head bears on a spring
-    seat_washer: Washer
+    screw: Screw
+    length: float  # screw stock length, head top to tip
+    column: int  # loose inserts under the head washer: the shoulder
+    ring: TpuRing
+    washer: Washer  # under the head; carries the column and the ring
     insert: Insert
-    target: float  # design deflection per spring, share of h0
-    l1: float  # shoulder length (a stock length)
+    seated: int  # inserts in the far part, one behind the other
+    target: float  # design deflection, share of the ring's h0
 
     @property
-    def spring_height(self) -> float:
-        """Design height of one compressed spring."""
-        return self.spring.free_height - self.target * self.spring.h0
+    def head_k(self) -> float:
+        """Head top to the washer face: a 90 degree countersink sits on the washer's bore."""
+        return (self.screw.head_d - self.washer.inner) / 2
+
+    @property
+    def shoulder_d(self) -> float:
+        return self.insert.outer_d
+
+    @property
+    def l1(self) -> float:
+        """Head underside to the column's end: the washer and the loose inserts."""
+        return self.washer.t + self.column * self.insert.length
+
+    @property
+    def l1_tol(self) -> float:
+        return self.column * INSERT_LENGTH_TOL
+
+    @property
+    def thread_b(self) -> float:
+        """Thread past the column's end."""
+        return self.length - self.head_k - self.l1
+
+    @property
+    def ring_height(self) -> float:
+        """Design height of the ring at the stop."""
+        return self.ring.free_height - self.target * self.ring.h0
 
     @property
     def above_seat(self) -> float:
-        """Seat washer, springs and head washer: the stack between the PETG and the head."""
-        head = self.head_washer.t if self.head_washer else 0.0
-        return self.seat_washer.t + self.count * self.spring_height + head
+        """Ring and head washer: the stack between the PETG seat and the head."""
+        return self.ring_height + self.washer.t
 
     @property
     def clamped(self) -> float:
-        """Design distance from the seat (PETG under the seat washer) to the insert top."""
+        """Design distance from the seat (PETG under the ring) to the insert top."""
         return self.l1 - self.above_seat
 
     def deflection(self, clamped: float, l1: float) -> float:
-        """Per-spring deflection when the shoulder has stopped."""
-        head = self.head_washer.t if self.head_washer else 0.0
-        height = (l1 - clamped - self.seat_washer.t - head) / self.count
-        return self.spring.free_height - height
+        """Ring deflection when the column has stopped."""
+        return self.ring.free_height - (l1 - clamped - self.washer.t)
 
     def force(self, clamped: float, l1: float) -> float:
-        return self.spring.force(self.deflection(clamped, l1))
+        return self.ring.force(self.deflection(clamped, l1))
 
     def band(self, clamped: float, spread: float) -> tuple[float, float, float]:
-        """(min, nominal, max) force. Min: longest shoulder, thinnest stack. Max: shortest
-        shoulder, thickest stack. `spread` is the clamped-length tolerance, +-."""
-        low = self.deflection(clamped - spread, self.l1 + self.screw.l1_plus)
-        high = self.deflection(clamped + spread, self.l1)
-        return (self.spring.force(max(low, 0.0)), self.force(clamped, self.l1),
-                self.spring.force(min(high, self.spring.h0)))
+        """(min, nominal, max) force. Min: longest column, thinnest stack. Max: shortest
+        column, thickest stack. `spread` is the clamped-length tolerance, +-."""
+        low = self.deflection(clamped - spread, self.l1 + self.l1_tol)
+        high = self.deflection(clamped + spread, self.l1 - self.l1_tol)
+        return (self.ring.force(max(low, 0.0)), self.force(clamped, self.l1),
+                self.ring.force(min(high, self.ring.h0)))
 
     def backout(self, lift: float) -> float:
-        """Turns of thread, in mm, to free the springs and then open the joint by `lift`."""
-        return self.count * self.target * self.spring.h0 + lift + 0.5
+        """Turns of thread, in mm, to free the ring and then open the joint by `lift`."""
+        return self.target * self.ring.h0 + lift + 0.5
+
+    def seated_insert(self, label: str, face: Vector, axis: Vector, tip_room: float = 0.5,
+                      tip: Vector | None = None) -> SeatedInsert:
+        return SeatedInsert(label, self.insert, face, axis, tip_room, tip, self.seated)
 
 
 @dataclass(frozen=True)
 class Placed:
     """A stop placed on its parts. `seat` is the point on the near part's face that the
-    seat washer sits on; `axis` points from the head toward the insert."""
+    ring sits on; `axis` points from the head toward the insert."""
 
     spec: StopSpec
     seat: Vector
@@ -117,54 +146,53 @@ class Placed:
 
     def seated_insert(self, tip_room: float = 0.5, tip: Vector | None = None) -> SeatedInsert:
         face = self.insert_top - self.axis * INSERT_SINK
-        return SeatedInsert(f"{self.spec.label}", self.spec.insert, face, self.axis,
-                            tip_room, tip)
+        return self.spec.seated_insert(self.spec.label, face, self.axis, tip_room, tip)
 
     # --- Bought solids ---------------------------------------------------------------------
 
     def screw_solid(self) -> Part:
-        screw, axis = self.spec.screw, self.axis
+        """Countersunk head down to the washer face, hex socket, thread to the tip."""
+        spec, axis = self.spec, self.axis
+        screw = spec.screw
         plane = plane_at(self.head_under, axis, any_perpendicular(axis))
-        head = rod(screw.head_d, screw.head_k, (0, 0, -screw.head_k), (0, 0, 1))
-        head -= hex_prism(screw.key, screw.head_k * 0.6,
-                          Plane(origin=(0, 0, -screw.head_k - 0.01)))
-        shoulder = rod(screw.shoulder_d, self.spec.l1, (0, 0, 0), (0, 0, 1))
-        thread = rod(screw.d, screw.thread_b, (0, 0, self.spec.l1), (0, 0, 1))
-        return plane.location * (head + shoulder + thread)
+        head = Pos(0, 0, -spec.head_k) * Cone(screw.head_d / 2, spec.washer.inner / 2,
+                                              spec.head_k, align=(Align.CENTER, Align.CENTER,
+                                                                  Align.MIN))
+        head -= hex_prism(screw.key, spec.head_k * 0.8,
+                          Plane(origin=(0, 0, -spec.head_k - 0.01)))
+        thread = rod(screw.d, spec.l1 + spec.thread_b, (0, 0, -0.01), (0, 0, 1))
+        return plane.location * (head + thread)
 
-    def washer_solids(self) -> list[tuple[str, Washer, Part]]:
-        seat = self.seat - self.axis * MODEL_GAP
-        solids = [("seat washer", self.spec.seat_washer,
-                   washer_solid(self.spec.seat_washer, seat, -self.axis))]
-        if self.spec.head_washer:
-            top = self.head_under + self.axis * MODEL_GAP
-            solids.append(("head washer", self.spec.head_washer,
-                           washer_solid(self.spec.head_washer, top, self.axis)))
-        return solids
+    def washer_solid(self) -> Part:
+        return washer_solid(self.spec.washer, self.head_under + self.axis * MODEL_GAP,
+                            self.axis)
 
-    def spring_solids(self) -> list[Part]:
-        """The disc springs at their stopped height, alternating, as conical shells."""
+    def column_solids(self) -> list[Part]:
+        """The loose inserts, end to end from the washer to the seated insert's top."""
         spec = self.spec
-        head = spec.head_washer.t if spec.head_washer else 0.0
-        base = self.seat - self.axis * (spec.seat_washer.t + 2 * MODEL_GAP)
-        room = spec.l1 - spec.clamped - spec.seat_washer.t - head - 3 * MODEL_GAP
-        height = room / spec.count
-        solids = []
-        for k in range(spec.count):
-            start = base - self.axis * (k * height)
-            solids.append(_disc(spec.spring, height - MODEL_GAP, start, -self.axis,
-                                inner_up=k % 2 == 0))
-        return solids
+        start = self.head_under + self.axis * (spec.washer.t + 2 * MODEL_GAP)
+        length = spec.insert.length - MODEL_GAP
+        return [insert_solid(spec.insert, start + self.axis * (k * spec.insert.length),
+                             self.axis, length) for k in range(spec.column)]
+
+    def ring_solid(self) -> Part:
+        """The TPU ring at its stopped height."""
+        spec = self.spec
+        base = self.seat - self.axis * MODEL_GAP
+        height = spec.l1 - spec.clamped - spec.washer.t - 3 * MODEL_GAP
+        ring = rod(spec.ring.outer, height, base, -self.axis)
+        return ring - rod(spec.ring.inner, height + 2, base + self.axis, -self.axis)
 
     # --- Rows ------------------------------------------------------------------------------
 
     def measured_clamped(self, near: Part, insert: Part) -> float:
         """Seat face to insert top along the axis, read by rays on the placed solids."""
+        spec = self.spec
         side = any_perpendicular(self.axis)
-        reach = (self.spec.seat_washer.inner + self.spec.seat_washer.outer) / 4
+        reach = (spec.ring.inner + spec.ring.outer) / 4
         start = self.seat - self.axis * 30 + side * reach
         seat = start + self.axis * first_hit(near, start, self.axis)
-        ring = (self.spec.screw.shoulder_d / 2 + self.spec.insert.minor_d / 2) / 2
+        ring = (spec.shoulder_d / 2 + spec.insert.minor_d / 2) / 2
         probe = self.seat - self.axis * 1.0 + side * ring
         top = probe + self.axis * first_hit(insert, probe, self.axis)
         return (top - seat).dot(self.axis)
@@ -182,70 +210,56 @@ class Placed:
 
     def force_rows(self, near: Part, low: float, high: float, need: float,
                    need_name: str) -> list[Check]:
-        """Spring deflection and force over the band of clamped lengths [low, high]: the
-        least force at the longest shoulder and `low`, the most at the shortest and `high`."""
+        """Ring deflection and force over the band of clamped lengths [low, high]: the
+        least force at the longest column and `low`, the most at the shortest and `high`."""
         spec, label = self.spec, self.spec.label
-        low_s = spec.deflection(low, spec.l1 + spec.screw.l1_plus)
-        high_s = spec.deflection(high, spec.l1)
-        h0 = spec.spring.h0
+        low_s = spec.deflection(low, spec.l1 + spec.l1_tol)
+        high_s = spec.deflection(high, spec.l1 - spec.l1_tol)
+        h0 = spec.ring.h0
         rows = [
-            within(f"{label}: spring deflection over the tolerance band, share of h0",
+            within(f"{label}: ring deflection over the tolerance band, share of h0",
                    min(low_s, high_s) / h0, SOFT_MARGIN, FLAT_MARGIN, ""),
-            within(f"{label}: spring deflection, other end of the band", max(low_s, high_s)
+            within(f"{label}: ring deflection, other end of the band", max(low_s, high_s)
                    / h0, SOFT_MARGIN, FLAT_MARGIN, ""),
         ]
         if not all(row.ok for row in rows):
             return rows
-        least, most = spec.spring.force(low_s), spec.spring.force(high_s)
-        rows.append(Check(f"{label}: stop force over the band (DIN 2093 table)", True,
+        least, most = spec.ring.force(low_s), spec.ring.force(high_s)
+        rows.append(Check(f"{label}: stop force over the band (TPU E {TPU_E:g} MPa)", True,
                           f"{least:.0f} .. {most:.0f} N"))
         if need:
             rows.append(at_least(f"{label}: least stop force covers {need_name}", least, need,
                                  "N"))
-        rows.append(insert_shear_row(f"{label} at the most stop force", spec.insert, most))
-        seat = annulus_footprint(self.seat, self.axis, spec.seat_washer.outer,
-                                 spec.seat_washer.inner)
-        rows.append(bearing_row(f"{label} seat washer at the most stop force", most,
+        rows.append(insert_shear_row(f"{label} at the most stop force", spec.insert, most,
+                                     spec.seated))
+        seat = annulus_footprint(self.seat, self.axis, spec.ring.outer, spec.ring.inner)
+        rows.append(bearing_row(f"{label} ring on its seat at the most stop force", most,
                                 contact_area(near, seat)))
         return rows
 
+    def engaged(self) -> float:
+        spec = self.spec
+        return min(spec.thread_b, spec.seated * spec.insert.length)
+
     def thread_rows(self, far: Part) -> list[Check]:
-        """Thread fully in the insert at the stop; room for the tip past it; enough thread
-        left when the joint is backed out to re-index."""
+        """Thread through every seated insert at the stop (the last one at least 1.5 d);
+        room for the tip past it."""
         spec, label = self.spec, self.spec.label
-        engaged = min(spec.screw.thread_b, spec.insert.length)
+        last = self.engaged() - (spec.seated - 1) * spec.insert.length
         floor = first_hit(far, self.insert_top + self.axis * 0.3, self.axis) + 0.3
-        rows = [at_least(f"{label}: thread in the insert at the stop", engaged,
+        return [at_least(f"{label}: thread in the last seated insert at the stop", last,
                          1.5 * spec.screw.d),
                 at_least(f"{label}: hole past the thread tip (measured)",
-                         floor - spec.screw.thread_b, 0.3)]
-        return rows
+                         floor - spec.thread_b, 0.3)]
 
     def open_row(self, lift: float) -> Check:
-        spec = self.spec
-        left = min(spec.screw.thread_b, spec.insert.length) - spec.backout(lift)
-        return at_least(f"{spec.label}: thread left in the insert, backed out {lift:g} mm "
-                        "past the springs", left, 0.8 * spec.screw.d)
+        left = self.engaged() - self.spec.backout(lift)
+        return at_least(f"{self.spec.label}: thread left in the inserts, backed out {lift:g} "
+                        "mm past the ring", left, 0.8 * self.spec.screw.d)
 
     def shoulder_on_brass(self, far: Part) -> Check:
-        """The shoulder end, at the stop, meets brass only: no PETG under it."""
+        """The column end, at the stop, meets brass only: no PETG under it."""
         spec = self.spec
         foot = annulus_footprint(self.insert_top - self.axis * 0.05, self.axis,
-                                 spec.screw.shoulder_d, spec.screw.d)
-        return void_open(far, foot, f"{spec.label}: shoulder stops on the insert, not PETG")
-
-
-def _disc(spring: DiscSpring, height: float, start: Vector, axis: Vector,
-          inner_up: bool) -> Part:
-    """One disc spring as a conical shell, `height` tall from `start` along `axis`."""
-    ri, ro, t = spring.inner / 2, spring.outer / 2, spring.t
-    rise = max(height - t, 0.0)
-    if inner_up:
-        points = [(ro, 0), (ro, t), (ri, rise + t), (ri, rise)]
-    else:
-        points = [(ri, 0), (ri, t), (ro, rise + t), (ro, rise)]
-    section = Plane.XZ.location * Polygon(*points, align=None)
-    body = revolve(section, Axis.Z, 360)
-    plane = plane_at(start, axis, any_perpendicular(axis))
-    return plane.location * body
-
+                                 spec.shoulder_d, spec.screw.d)
+        return void_open(far, foot, f"{spec.label}: column stops on the insert, not PETG")

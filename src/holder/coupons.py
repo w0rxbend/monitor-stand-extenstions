@@ -2,9 +2,10 @@
 
 The ring coupons are checked against the measured column, not against the collar they were
 cut from: the shell bore must sit bore_offset off the column and the liner rib tips at
-the TPU fit. They carry the z 10 seam stops, so they also test an M5 insert, the springs
-and the shoulder stop on the real column. The rosette coupons are J1: the pedestal's
-toothed flat with its shoulder bore, and the link's end A with its teeth and M6 insert.
+the TPU fit. They carry the z 10 seam stops, so they also test the paired M3 inserts, the
+seam ring and the column stop on the real column. The rosette coupons are J1: the
+pedestal's toothed flat with its column bore, and the link's end A with its teeth and
+inserts.
 """
 
 from build123d import Part, Vector

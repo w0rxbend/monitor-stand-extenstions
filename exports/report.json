@@ -1,14 +1,14 @@
 {
- "src_sha256": "27284d99237ed264a3bdb1c07aa6a55921298a158e1cfda2ebcc7ebeb19737c3",
+ "src_sha256": "8c1a67d65ad5ec707e7da0e2c8ecc1e9599ddc944bb476b8cc78991f7304dcaa",
  "passed": true,
- "checks": 282,
+ "checks": 302,
  "failed": 0,
  "rows": [
   {
    "section": "collar_front",
    "name": "one solid",
    "ok": true,
-   "measured": "1 solid, 59246.7 mm3, valid=True"
+   "measured": "1 solid, 48517.7 mm3, valid=True"
   },
   {
    "section": "collar_front",
@@ -18,7 +18,7 @@
   },
   {
    "section": "collar_front",
-   "name": "collar_front surface: normal step at every join (68 surface joins, 92 feature edges)",
+   "name": "collar_front surface: normal step at every join (68 surface joins, 96 feature edges)",
    "ok": true,
    "measured": "0.004484 deg (max 0.5)"
   },
@@ -32,7 +32,7 @@
    "section": "collar_front",
    "name": "collar_front plan curvature jump (G2)",
    "ok": true,
-   "measured": "9.02e-16 /mm (max 1e-3)"
+   "measured": "1.09e-15 /mm (max 1e-3)"
   },
   {
    "section": "collar_front",
@@ -42,57 +42,57 @@
   },
   {
    "section": "collar_front",
-   "name": "seam (-29.3, z 10) insert wall >= 2.6",
+   "name": "seam (-29.1, z 10) insert wall >= 1.6",
    "ok": true,
    "measured": "0.0000 mm3 of the wall probe is missing"
   },
   {
    "section": "collar_front",
-   "name": "seam (-29.3, z 10) insert hole depth (blind)",
+   "name": "seam (-29.1, z 10) insert hole depth (blind)",
    "ok": true,
-   "measured": "10.500 mm (range 10..10.55)"
+   "measured": "12.400 mm (range 11.9..12.45)"
   },
   {
    "section": "collar_front",
-   "name": "seam (+29.3, z 10) insert wall >= 2.6",
+   "name": "seam (+29.1, z 10) insert wall >= 1.6",
    "ok": true,
    "measured": "0.0000 mm3 of the wall probe is missing"
   },
   {
    "section": "collar_front",
-   "name": "seam (+29.3, z 10) insert hole depth (blind)",
+   "name": "seam (+29.1, z 10) insert hole depth (blind)",
    "ok": true,
-   "measured": "10.500 mm (range 10..10.55)"
+   "measured": "12.400 mm (range 11.9..12.45)"
   },
   {
    "section": "collar_front",
-   "name": "seam (-29.3, z 28) insert wall >= 2.6",
+   "name": "seam (-29.1, z 28) insert wall >= 1.6",
    "ok": true,
    "measured": "0.0000 mm3 of the wall probe is missing"
   },
   {
    "section": "collar_front",
-   "name": "seam (-29.3, z 28) insert hole depth (blind)",
+   "name": "seam (-29.1, z 28) insert hole depth (blind)",
    "ok": true,
-   "measured": "10.500 mm (range 10..10.55)"
+   "measured": "12.400 mm (range 11.9..12.45)"
   },
   {
    "section": "collar_front",
-   "name": "seam (+29.3, z 28) insert wall >= 2.6",
+   "name": "seam (+29.1, z 28) insert wall >= 1.6",
    "ok": true,
    "measured": "0.0000 mm3 of the wall probe is missing"
   },
   {
    "section": "collar_front",
-   "name": "seam (+29.3, z 28) insert hole depth (blind)",
+   "name": "seam (+29.1, z 28) insert hole depth (blind)",
    "ok": true,
-   "measured": "10.500 mm (range 10..10.55)"
+   "measured": "12.400 mm (range 11.9..12.45)"
   },
   {
    "section": "collar_back",
    "name": "one solid",
    "ok": true,
-   "measured": "1 solid, 122542.2 mm3, valid=True"
+   "measured": "1 solid, 107499.8 mm3, valid=True"
   },
   {
    "section": "collar_back",
@@ -102,21 +102,21 @@
   },
   {
    "section": "collar_back",
-   "name": "collar_back surface: normal step at every join (56 surface joins, 179 feature edges)",
+   "name": "collar_back surface: normal step at every join (54 surface joins, 169 feature edges)",
    "ok": true,
-   "measured": "0.0007501 deg (max 0.5)"
+   "measured": "0.0001682 deg (max 0.5)"
   },
   {
    "section": "collar_back",
    "name": "collar_back surface: curvature step at every join",
    "ok": true,
-   "measured": "2.36e-07 /mm (max 0.002)"
+   "measured": "1.497e-07 /mm (max 0.002)"
   },
   {
    "section": "collar_back",
    "name": "collar_back plan curvature jump (G2)",
    "ok": true,
-   "measured": "9.02e-16 /mm (max 1e-3)"
+   "measured": "1.09e-15 /mm (max 1e-3)"
   },
   {
    "section": "collar_back",
@@ -126,75 +126,75 @@
   },
   {
    "section": "collar_back",
-   "name": "seam counterbore (-29.3, z 10) wall to the bore",
+   "name": "seam counterbore (-29.1, z 10) wall to the bore",
    "ok": true,
-   "measured": "4.154 mm (min 1.5)"
+   "measured": "1.500 mm (min 1.5)"
   },
   {
    "section": "collar_back",
-   "name": "seam shoulder bore (-29.3, z 10) wall to the bore",
+   "name": "seam shoulder bore (-29.1, z 10) wall to the bore",
    "ok": true,
-   "measured": "2.700 mm (min 1.5)"
+   "measured": "3.400 mm (min 1.5)"
   },
   {
    "section": "collar_back",
-   "name": "seam counterbore (+29.3, z 10) wall to the bore",
+   "name": "seam counterbore (+29.1, z 10) wall to the bore",
    "ok": true,
-   "measured": "4.154 mm (min 1.5)"
+   "measured": "1.500 mm (min 1.5)"
   },
   {
    "section": "collar_back",
-   "name": "seam shoulder bore (+29.3, z 10) wall to the bore",
+   "name": "seam shoulder bore (+29.1, z 10) wall to the bore",
    "ok": true,
-   "measured": "2.700 mm (min 1.5)"
+   "measured": "3.400 mm (min 1.5)"
   },
   {
    "section": "collar_back",
-   "name": "seam counterbore (-29.3, z 28) wall to the bore",
+   "name": "seam counterbore (-29.1, z 28) wall to the bore",
    "ok": true,
-   "measured": "4.154 mm (min 1.5)"
+   "measured": "1.500 mm (min 1.5)"
   },
   {
    "section": "collar_back",
-   "name": "seam shoulder bore (-29.3, z 28) wall to the bore",
+   "name": "seam shoulder bore (-29.1, z 28) wall to the bore",
    "ok": true,
-   "measured": "2.700 mm (min 1.5)"
+   "measured": "3.400 mm (min 1.5)"
   },
   {
    "section": "collar_back",
-   "name": "seam counterbore (+29.3, z 28) wall to the bore",
+   "name": "seam counterbore (+29.1, z 28) wall to the bore",
    "ok": true,
-   "measured": "4.154 mm (min 1.5)"
+   "measured": "1.500 mm (min 1.5)"
   },
   {
    "section": "collar_back",
-   "name": "seam shoulder bore (+29.3, z 28) wall to the bore",
+   "name": "seam shoulder bore (+29.1, z 28) wall to the bore",
    "ok": true,
-   "measured": "2.700 mm (min 1.5)"
+   "measured": "3.400 mm (min 1.5)"
   },
   {
    "section": "collar_back",
    "name": "PETG between the two seam counterbores",
    "ok": true,
-   "measured": "1.600 mm (min 1.5)"
+   "measured": "9.200 mm (min 1.5)"
   },
   {
    "section": "collar_back",
    "name": "PETG under the lower seam counterbore",
    "ok": true,
-   "measured": "1.800 mm (min 1.5)"
+   "measured": "5.600 mm (min 1.5)"
   },
   {
    "section": "collar_back",
    "name": "PETG over the upper seam counterbore",
    "ok": true,
-   "measured": "3.800 mm (min 1.5)"
+   "measured": "7.600 mm (min 1.5)"
   },
   {
    "section": "collar_back",
    "name": "pivot bore wall to the column bore",
    "ok": true,
-   "measured": "17.000 mm (min 1.5)"
+   "measured": "18.700 mm (min 1.5)"
   },
   {
    "section": "liner_front",
@@ -236,7 +236,7 @@
    "section": "arm_base",
    "name": "one solid",
    "ok": true,
-   "measured": "1 solid, 24521.1 mm3, valid=True"
+   "measured": "1 solid, 24275.5 mm3, valid=True"
   },
   {
    "section": "arm_base",
@@ -246,7 +246,7 @@
   },
   {
    "section": "arm_base",
-   "name": "arm_base surface: normal step at every join (26 surface joins, 527 feature edges)",
+   "name": "arm_base surface: normal step at every join (26 surface joins, 528 feature edges)",
    "ok": true,
    "measured": "4.039e-13 deg (max 0.5)"
   },
@@ -264,7 +264,7 @@
   },
   {
    "section": "arm_base",
-   "name": "pan pivot insert wall >= 3.3",
+   "name": "pan pivot insert wall >= 1.6",
    "ok": true,
    "measured": "0.0000 mm3 of the wall probe is missing"
   },
@@ -272,7 +272,7 @@
    "section": "arm_base",
    "name": "pan pivot insert hole depth (blind)",
    "ok": true,
-   "measured": "13.400 mm (range 13.2..13.45)"
+   "measured": "12.100 mm (range 11.9..12.15)"
   },
   {
    "section": "arm_base",
@@ -284,7 +284,7 @@
    "section": "arm_link",
    "name": "one solid",
    "ok": true,
-   "measured": "1 solid, 33738.6 mm3, valid=True"
+   "measured": "1 solid, 29585.2 mm3, valid=True"
   },
   {
    "section": "arm_link",
@@ -294,7 +294,7 @@
   },
   {
    "section": "arm_link",
-   "name": "arm_link surface: normal step at every join (64 surface joins, 970 feature edges)",
+   "name": "arm_link surface: normal step at every join (64 surface joins, 972 feature edges)",
    "ok": true,
    "measured": "0.003131 deg (max 0.5)"
   },
@@ -312,7 +312,7 @@
   },
   {
    "section": "arm_link",
-   "name": "end A insert wall >= 3.3",
+   "name": "end A insert wall >= 1.6",
    "ok": true,
    "measured": "0.0000 mm3 of the wall probe is missing"
   },
@@ -320,17 +320,17 @@
    "section": "arm_link",
    "name": "end A insert hole depth (blind)",
    "ok": true,
-   "measured": "13.400 mm (range 13.2..13.45)"
+   "measured": "12.100 mm (range 11.9..12.15)"
   },
   {
    "section": "arm_link",
    "name": "arm_link PETG under the end A insert hole",
    "ok": true,
-   "measured": "1.659 mm (min 0.6)"
+   "measured": "0.734 mm (min 0.6)"
   },
   {
    "section": "arm_link",
-   "name": "end B insert wall >= 3.3",
+   "name": "end B insert wall >= 1.6",
    "ok": true,
    "measured": "0.0000 mm3 of the wall probe is missing"
   },
@@ -338,19 +338,19 @@
    "section": "arm_link",
    "name": "end B insert hole depth (blind)",
    "ok": true,
-   "measured": "13.400 mm (range 13.2..13.45)"
+   "measured": "12.100 mm (range 11.9..12.15)"
   },
   {
    "section": "arm_link",
    "name": "arm_link PETG under the end B insert hole",
    "ok": true,
-   "measured": "1.659 mm (min 0.6)"
+   "measured": "0.734 mm (min 0.6)"
   },
   {
    "section": "arm_tip",
    "name": "one solid",
    "ok": true,
-   "measured": "1 solid, 33190.2 mm3, valid=True"
+   "measured": "1 solid, 29280.8 mm3, valid=True"
   },
   {
    "section": "arm_tip",
@@ -360,7 +360,7 @@
   },
   {
    "section": "arm_tip",
-   "name": "arm_tip surface: normal step at every join (64 surface joins, 491 feature edges)",
+   "name": "arm_tip surface: normal step at every join (64 surface joins, 492 feature edges)",
    "ok": true,
    "measured": "0.003131 deg (max 0.5)"
   },
@@ -378,7 +378,7 @@
   },
   {
    "section": "arm_tip",
-   "name": "end B insert wall >= 3.3",
+   "name": "end B insert wall >= 1.6",
    "ok": true,
    "measured": "0.0000 mm3 of the wall probe is missing"
   },
@@ -386,19 +386,19 @@
    "section": "arm_tip",
    "name": "end B insert hole depth (blind)",
    "ok": true,
-   "measured": "13.400 mm (range 13.2..13.45)"
+   "measured": "12.100 mm (range 11.9..12.15)"
   },
   {
    "section": "arm_tip",
    "name": "arm_tip PETG under the end B insert hole",
    "ok": true,
-   "measured": "1.659 mm (min 0.6)"
+   "measured": "0.734 mm (min 0.6)"
   },
   {
    "section": "arm_head",
    "name": "one solid",
    "ok": true,
-   "measured": "1 solid, 40876.2 mm3, valid=True"
+   "measured": "1 solid, 37928.6 mm3, valid=True"
   },
   {
    "section": "arm_head",
@@ -422,7 +422,7 @@
    "section": "arm_head",
    "name": "arm_head side outline curvature jump (G2)",
    "ok": true,
-   "measured": "3.22e-14 /mm"
+   "measured": "6.99e-15 /mm"
   },
   {
    "section": "arm_head",
@@ -446,7 +446,7 @@
    "section": "knob",
    "name": "one solid",
    "ok": true,
-   "measured": "1 solid, 6796.0 mm3, valid=True"
+   "measured": "1 solid, 8732.7 mm3, valid=True"
   },
   {
    "section": "knob",
@@ -458,19 +458,19 @@
    "section": "knob",
    "name": "knob roof over the screw head pocket",
    "ok": true,
-   "measured": "2.000 mm (min 1.5)"
+   "measured": "7.000 mm (min 1.5)"
   },
   {
    "section": "knob",
    "name": "knob wall round the skirt bore, at a flute",
    "ok": true,
-   "measured": "4.900 mm (min 1.5)"
+   "measured": "8.700 mm (min 1.5)"
   },
   {
    "section": "knob",
    "name": "knob skirt over the head washer",
    "ok": true,
-   "measured": "4.100 mm (min 1.6)"
+   "measured": "3.925 mm (min 0.5)"
   },
   {
    "section": "knob",
@@ -479,10 +479,46 @@
    "measured": "1.14e-15 /mm"
   },
   {
+   "section": "pivot_knob",
+   "name": "one solid",
+   "ok": true,
+   "measured": "1 solid, 19627.2 mm3, valid=True"
+  },
+  {
+   "section": "pivot_knob",
+   "name": "pivot_knob: overhang <= 45 deg or bridge <= 10 mm",
+   "ok": true,
+   "measured": "none"
+  },
+  {
+   "section": "pivot_knob",
+   "name": "pivot_knob roof over the screw head pocket",
+   "ok": true,
+   "measured": "24.820 mm (min 1.5)"
+  },
+  {
+   "section": "pivot_knob",
+   "name": "knob wall round the skirt bore, at a flute",
+   "ok": true,
+   "measured": "8.700 mm (min 1.5)"
+  },
+  {
+   "section": "pivot_knob",
+   "name": "knob skirt over the head washer",
+   "ok": true,
+   "measured": "3.925 mm (min 0.5)"
+  },
+  {
+   "section": "pivot_knob",
+   "name": "knob crown curvature jump (G2)",
+   "ok": true,
+   "measured": "1.14e-15 /mm"
+  },
+  {
    "section": "j3_ring",
    "name": "one solid",
    "ok": true,
-   "measured": "1 solid, 470.1 mm3, valid=True"
+   "measured": "1 solid, 467.3 mm3, valid=True"
   },
   {
    "section": "j3_ring",
@@ -494,7 +530,7 @@
    "section": "j3_ring",
    "name": "j3_ring radial wall",
    "ok": true,
-   "measured": "8.600 mm (min 1.2)"
+   "measured": "8.500 mm (min 1.2)"
   },
   {
    "section": "j3_ring",
@@ -503,10 +539,58 @@
    "measured": "1.300 mm (min 0.3)"
   },
   {
+   "section": "joint_ring",
+   "name": "one solid",
+   "ok": true,
+   "measured": "1 solid, 304.8 mm3, valid=True"
+  },
+  {
+   "section": "joint_ring",
+   "name": "joint_ring: overhang <= 45 deg or bridge <= 10 mm",
+   "ok": true,
+   "measured": "none"
+  },
+  {
+   "section": "joint_ring",
+   "name": "joint_ring radial wall",
+   "ok": true,
+   "measured": "1.400 mm (min 1.2)"
+  },
+  {
+   "section": "joint_ring",
+   "name": "joint_ring bore over the column",
+   "ok": true,
+   "measured": "0.600 mm (min 0.4)"
+  },
+  {
+   "section": "seam_ring",
+   "name": "one solid",
+   "ok": true,
+   "measured": "1 solid, 348.3 mm3, valid=True"
+  },
+  {
+   "section": "seam_ring",
+   "name": "seam_ring: overhang <= 45 deg or bridge <= 10 mm",
+   "ok": true,
+   "measured": "none"
+  },
+  {
+   "section": "seam_ring",
+   "name": "seam_ring radial wall",
+   "ok": true,
+   "measured": "1.400 mm (min 1.2)"
+  },
+  {
+   "section": "seam_ring",
+   "name": "seam_ring bore over the column",
+   "ok": true,
+   "measured": "0.600 mm (min 0.4)"
+  },
+  {
    "section": "seam_cap_1",
    "name": "one solid",
    "ok": true,
-   "measured": "1 solid, 4760.3 mm3, valid=True"
+   "measured": "1 solid, 2537.8 mm3, valid=True"
   },
   {
    "section": "seam_cap_1",
@@ -518,13 +602,13 @@
    "section": "seam_cap_1",
    "name": "seam_cap_1 grip length in its counterbore",
    "ok": true,
-   "measured": "29.377 mm (min 3)"
+   "measured": "45.248 mm (min 3)"
   },
   {
    "section": "seam_cap_2",
    "name": "one solid",
    "ok": true,
-   "measured": "1 solid, 4760.3 mm3, valid=True"
+   "measured": "1 solid, 2537.8 mm3, valid=True"
   },
   {
    "section": "seam_cap_2",
@@ -536,13 +620,13 @@
    "section": "seam_cap_2",
    "name": "seam_cap_2 grip length in its counterbore",
    "ok": true,
-   "measured": "29.377 mm (min 3)"
+   "measured": "45.248 mm (min 3)"
   },
   {
    "section": "seam_cap_3",
    "name": "one solid",
    "ok": true,
-   "measured": "1 solid, 4983.1 mm3, valid=True"
+   "measured": "1 solid, 2613.3 mm3, valid=True"
   },
   {
    "section": "seam_cap_3",
@@ -554,13 +638,13 @@
    "section": "seam_cap_3",
    "name": "seam_cap_3 grip length in its counterbore",
    "ok": true,
-   "measured": "29.954 mm (min 3)"
+   "measured": "46.044 mm (min 3)"
   },
   {
    "section": "seam_cap_4",
    "name": "one solid",
    "ok": true,
-   "measured": "1 solid, 4983.1 mm3, valid=True"
+   "measured": "1 solid, 2613.3 mm3, valid=True"
   },
   {
    "section": "seam_cap_4",
@@ -572,13 +656,13 @@
    "section": "seam_cap_4",
    "name": "seam_cap_4 grip length in its counterbore",
    "ok": true,
-   "measured": "29.954 mm (min 3)"
+   "measured": "46.044 mm (min 3)"
   },
   {
    "section": "coupon_collar_front",
    "name": "one solid",
    "ok": true,
-   "measured": "1 solid, 23096.8 mm3, valid=True"
+   "measured": "1 solid, 18989.5 mm3, valid=True"
   },
   {
    "section": "coupon_collar_front",
@@ -596,7 +680,7 @@
    "section": "coupon_collar_back",
    "name": "one solid",
    "ok": true,
-   "measured": "1 solid, 25242.3 mm3, valid=True"
+   "measured": "1 solid, 21409.9 mm3, valid=True"
   },
   {
    "section": "coupon_collar_back",
@@ -650,7 +734,7 @@
    "section": "coupon_rosette_base",
    "name": "one solid",
    "ok": true,
-   "measured": "1 solid, 5039.3 mm3, valid=True"
+   "measured": "1 solid, 5268.7 mm3, valid=True"
   },
   {
    "section": "coupon_rosette_base",
@@ -662,7 +746,7 @@
    "section": "coupon_rosette_link",
    "name": "one solid",
    "ok": true,
-   "measured": "1 solid, 10846.0 mm3, valid=True"
+   "measured": "1 solid, 9661.7 mm3, valid=True"
   },
   {
    "section": "coupon_rosette_link",
@@ -674,59 +758,59 @@
    "section": "assembly",
    "name": "seam 1: seat to insert top at liner contact",
    "ok": true,
-   "measured": "30.625 mm (range 30.575..30.675)"
+   "measured": "6.720 mm (range 6.67..6.77)"
   },
   {
    "section": "assembly",
-   "name": "seam: spring deflection over the tolerance band, share of h0",
+   "name": "seam: ring deflection over the tolerance band, share of h0",
    "ok": true,
-   "measured": "0.269  (range 0.15..0.95)"
+   "measured": "0.175  (range 0.15..0.95)"
   },
   {
    "section": "assembly",
-   "name": "seam: spring deflection, other end of the band",
+   "name": "seam: ring deflection, other end of the band",
    "ok": true,
-   "measured": "0.917  (range 0.15..0.95)"
+   "measured": "0.925  (range 0.15..0.95)"
   },
   {
    "section": "assembly",
-   "name": "seam: stop force over the band (DIN 2093 table)",
+   "name": "seam: stop force over the band (TPU E 20 MPa)",
    "ok": true,
-   "measured": "71 .. 128 N"
+   "measured": "20 .. 107 N"
   },
   {
    "section": "assembly",
    "name": "seam: least stop force covers the 2x tilting couple on four screws",
    "ok": true,
-   "measured": "70.815 N (min 32.5496)"
+   "measured": "20.320 N (min 11.3924)"
   },
   {
    "section": "assembly",
-   "name": "seam at the most stop force insert pull-out shear at 128.333 N",
+   "name": "seam at the most stop force insert pull-out shear at 107.405 N",
    "ok": true,
-   "measured": "0.6056 MPa (max 1.09697)"
+   "measured": "0.6519 MPa (max 1.09697)"
   },
   {
    "section": "assembly",
-   "name": "seam seat washer at the most stop force bearing at 128.333 N on 145.2 mm2",
+   "name": "seam ring on its seat at the most stop force bearing at 107.405 N on 28.0 mm2",
    "ok": true,
-   "measured": "0.8841 MPa (max 3.85)"
+   "measured": "3.837 MPa (max 3.85)"
   },
   {
    "section": "assembly",
-   "name": "seam: thread in the insert at the stop",
+   "name": "seam: thread in the last seated insert at the stop",
    "ok": true,
-   "measured": "9.500 mm (min 7.5)"
+   "measured": "5.300 mm (min 4.5)"
   },
   {
    "section": "assembly",
    "name": "seam: hole past the thread tip (measured)",
    "ok": true,
-   "measured": "0.550 mm (min 0.3)"
+   "measured": "1.200 mm (min 0.3)"
   },
   {
    "section": "assembly",
-   "name": "seam: shoulder stops on the insert, not PETG",
+   "name": "seam: column stops on the insert, not PETG",
    "ok": true,
    "measured": "0.0000 mm3 of material in the void"
   },
@@ -734,59 +818,59 @@
    "section": "assembly",
    "name": "seam 2: seat to insert top at liner contact",
    "ok": true,
-   "measured": "30.625 mm (range 30.575..30.675)"
+   "measured": "6.720 mm (range 6.67..6.77)"
   },
   {
    "section": "assembly",
-   "name": "seam: spring deflection over the tolerance band, share of h0",
+   "name": "seam: ring deflection over the tolerance band, share of h0",
    "ok": true,
-   "measured": "0.269  (range 0.15..0.95)"
+   "measured": "0.175  (range 0.15..0.95)"
   },
   {
    "section": "assembly",
-   "name": "seam: spring deflection, other end of the band",
+   "name": "seam: ring deflection, other end of the band",
    "ok": true,
-   "measured": "0.917  (range 0.15..0.95)"
+   "measured": "0.925  (range 0.15..0.95)"
   },
   {
    "section": "assembly",
-   "name": "seam: stop force over the band (DIN 2093 table)",
+   "name": "seam: stop force over the band (TPU E 20 MPa)",
    "ok": true,
-   "measured": "71 .. 128 N"
+   "measured": "20 .. 107 N"
   },
   {
    "section": "assembly",
    "name": "seam: least stop force covers the 2x tilting couple on four screws",
    "ok": true,
-   "measured": "70.815 N (min 32.5496)"
+   "measured": "20.320 N (min 11.3924)"
   },
   {
    "section": "assembly",
-   "name": "seam at the most stop force insert pull-out shear at 128.333 N",
+   "name": "seam at the most stop force insert pull-out shear at 107.405 N",
    "ok": true,
-   "measured": "0.6056 MPa (max 1.09697)"
+   "measured": "0.6519 MPa (max 1.09697)"
   },
   {
    "section": "assembly",
-   "name": "seam seat washer at the most stop force bearing at 128.333 N on 145.2 mm2",
+   "name": "seam ring on its seat at the most stop force bearing at 107.405 N on 28.0 mm2",
    "ok": true,
-   "measured": "0.8841 MPa (max 3.85)"
+   "measured": "3.837 MPa (max 3.85)"
   },
   {
    "section": "assembly",
-   "name": "seam: thread in the insert at the stop",
+   "name": "seam: thread in the last seated insert at the stop",
    "ok": true,
-   "measured": "9.500 mm (min 7.5)"
+   "measured": "5.300 mm (min 4.5)"
   },
   {
    "section": "assembly",
    "name": "seam: hole past the thread tip (measured)",
    "ok": true,
-   "measured": "0.550 mm (min 0.3)"
+   "measured": "1.200 mm (min 0.3)"
   },
   {
    "section": "assembly",
-   "name": "seam: shoulder stops on the insert, not PETG",
+   "name": "seam: column stops on the insert, not PETG",
    "ok": true,
    "measured": "0.0000 mm3 of material in the void"
   },
@@ -794,59 +878,59 @@
    "section": "assembly",
    "name": "seam 3: seat to insert top at liner contact",
    "ok": true,
-   "measured": "30.625 mm (range 30.575..30.675)"
+   "measured": "6.720 mm (range 6.67..6.77)"
   },
   {
    "section": "assembly",
-   "name": "seam: spring deflection over the tolerance band, share of h0",
+   "name": "seam: ring deflection over the tolerance band, share of h0",
    "ok": true,
-   "measured": "0.269  (range 0.15..0.95)"
+   "measured": "0.175  (range 0.15..0.95)"
   },
   {
    "section": "assembly",
-   "name": "seam: spring deflection, other end of the band",
+   "name": "seam: ring deflection, other end of the band",
    "ok": true,
-   "measured": "0.917  (range 0.15..0.95)"
+   "measured": "0.925  (range 0.15..0.95)"
   },
   {
    "section": "assembly",
-   "name": "seam: stop force over the band (DIN 2093 table)",
+   "name": "seam: stop force over the band (TPU E 20 MPa)",
    "ok": true,
-   "measured": "71 .. 128 N"
+   "measured": "20 .. 107 N"
   },
   {
    "section": "assembly",
    "name": "seam: least stop force covers the 2x tilting couple on four screws",
    "ok": true,
-   "measured": "70.815 N (min 32.5496)"
+   "measured": "20.320 N (min 11.3924)"
   },
   {
    "section": "assembly",
-   "name": "seam at the most stop force insert pull-out shear at 128.333 N",
+   "name": "seam at the most stop force insert pull-out shear at 107.405 N",
    "ok": true,
-   "measured": "0.6056 MPa (max 1.09697)"
+   "measured": "0.6519 MPa (max 1.09697)"
   },
   {
    "section": "assembly",
-   "name": "seam seat washer at the most stop force bearing at 128.333 N on 145.2 mm2",
+   "name": "seam ring on its seat at the most stop force bearing at 107.405 N on 28.0 mm2",
    "ok": true,
-   "measured": "0.8841 MPa (max 3.85)"
+   "measured": "3.837 MPa (max 3.85)"
   },
   {
    "section": "assembly",
-   "name": "seam: thread in the insert at the stop",
+   "name": "seam: thread in the last seated insert at the stop",
    "ok": true,
-   "measured": "9.500 mm (min 7.5)"
+   "measured": "5.300 mm (min 4.5)"
   },
   {
    "section": "assembly",
    "name": "seam: hole past the thread tip (measured)",
    "ok": true,
-   "measured": "0.550 mm (min 0.3)"
+   "measured": "1.200 mm (min 0.3)"
   },
   {
    "section": "assembly",
-   "name": "seam: shoulder stops on the insert, not PETG",
+   "name": "seam: column stops on the insert, not PETG",
    "ok": true,
    "measured": "0.0000 mm3 of material in the void"
   },
@@ -854,59 +938,59 @@
    "section": "assembly",
    "name": "seam 4: seat to insert top at liner contact",
    "ok": true,
-   "measured": "30.625 mm (range 30.575..30.675)"
+   "measured": "6.720 mm (range 6.67..6.77)"
   },
   {
    "section": "assembly",
-   "name": "seam: spring deflection over the tolerance band, share of h0",
+   "name": "seam: ring deflection over the tolerance band, share of h0",
    "ok": true,
-   "measured": "0.269  (range 0.15..0.95)"
+   "measured": "0.175  (range 0.15..0.95)"
   },
   {
    "section": "assembly",
-   "name": "seam: spring deflection, other end of the band",
+   "name": "seam: ring deflection, other end of the band",
    "ok": true,
-   "measured": "0.917  (range 0.15..0.95)"
+   "measured": "0.925  (range 0.15..0.95)"
   },
   {
    "section": "assembly",
-   "name": "seam: stop force over the band (DIN 2093 table)",
+   "name": "seam: stop force over the band (TPU E 20 MPa)",
    "ok": true,
-   "measured": "71 .. 128 N"
+   "measured": "20 .. 107 N"
   },
   {
    "section": "assembly",
    "name": "seam: least stop force covers the 2x tilting couple on four screws",
    "ok": true,
-   "measured": "70.815 N (min 32.5496)"
+   "measured": "20.320 N (min 11.3924)"
   },
   {
    "section": "assembly",
-   "name": "seam at the most stop force insert pull-out shear at 128.333 N",
+   "name": "seam at the most stop force insert pull-out shear at 107.405 N",
    "ok": true,
-   "measured": "0.6056 MPa (max 1.09697)"
+   "measured": "0.6519 MPa (max 1.09697)"
   },
   {
    "section": "assembly",
-   "name": "seam seat washer at the most stop force bearing at 128.333 N on 145.2 mm2",
+   "name": "seam ring on its seat at the most stop force bearing at 107.405 N on 28.0 mm2",
    "ok": true,
-   "measured": "0.8841 MPa (max 3.85)"
+   "measured": "3.837 MPa (max 3.85)"
   },
   {
    "section": "assembly",
-   "name": "seam: thread in the insert at the stop",
+   "name": "seam: thread in the last seated insert at the stop",
    "ok": true,
-   "measured": "9.500 mm (min 7.5)"
+   "measured": "5.300 mm (min 4.5)"
   },
   {
    "section": "assembly",
    "name": "seam: hole past the thread tip (measured)",
    "ok": true,
-   "measured": "0.550 mm (min 0.3)"
+   "measured": "1.200 mm (min 0.3)"
   },
   {
    "section": "assembly",
-   "name": "seam: shoulder stops on the insert, not PETG",
+   "name": "seam: column stops on the insert, not PETG",
    "ok": true,
    "measured": "0.0000 mm3 of material in the void"
   },
@@ -914,265 +998,265 @@
    "section": "assembly",
    "name": "pan pivot: seat to insert top is the design length",
    "ok": true,
-   "measured": "32.890 mm (range 32.85..32.95)"
+   "measured": "8.175 mm (range 8.125..8.225)"
   },
   {
    "section": "assembly",
-   "name": "pan pivot: spring deflection over the tolerance band, share of h0",
+   "name": "pan pivot: ring deflection over the tolerance band, share of h0",
    "ok": true,
-   "measured": "0.418  (range 0.15..0.95)"
+   "measured": "0.607  (range 0.15..0.95)"
   },
   {
    "section": "assembly",
-   "name": "pan pivot: spring deflection, other end of the band",
+   "name": "pan pivot: ring deflection, other end of the band",
    "ok": true,
-   "measured": "0.662  (range 0.15..0.95)"
+   "measured": "0.893  (range 0.15..0.95)"
   },
   {
    "section": "assembly",
-   "name": "pan pivot: stop force over the band (DIN 2093 table)",
+   "name": "pan pivot: stop force over the band (TPU E 20 MPa)",
    "ok": true,
-   "measured": "261 .. 373 N"
+   "measured": "70 .. 104 N"
   },
   {
    "section": "assembly",
    "name": "pan pivot: least stop force covers no lift-off at the 2x tipping moment",
    "ok": true,
-   "measured": "260.587 N (min 187.74)"
+   "measured": "70.497 N (min 65.7088)"
   },
   {
    "section": "assembly",
-   "name": "pan pivot at the most stop force insert pull-out shear at 372.782 N",
+   "name": "pan pivot at the most stop force insert pull-out shear at 103.673 N",
    "ok": true,
-   "measured": "1.074 MPa (max 1.09697)"
+   "measured": "0.6293 MPa (max 1.09697)"
   },
   {
    "section": "assembly",
-   "name": "pan pivot seat washer at the most stop force bearing at 372.782 N on 116.5 mm2",
+   "name": "pan pivot ring on its seat at the most stop force bearing at 103.673 N on 29.0 mm2",
    "ok": true,
-   "measured": "3.199 MPa (max 3.85)"
+   "measured": "3.571 MPa (max 3.85)"
   },
   {
    "section": "assembly",
-   "name": "pan pivot: thread in the insert at the stop",
+   "name": "pan pivot: thread in the last seated insert at the stop",
    "ok": true,
-   "measured": "11.250 mm (min 9)"
+   "measured": "5.300 mm (min 4.5)"
   },
   {
    "section": "assembly",
    "name": "pan pivot: hole past the thread tip (measured)",
    "ok": true,
-   "measured": "1.950 mm (min 0.3)"
+   "measured": "0.900 mm (min 0.3)"
   },
   {
    "section": "assembly",
-   "name": "pan pivot: shoulder stops on the insert, not PETG",
+   "name": "pan pivot: column stops on the insert, not PETG",
    "ok": true,
    "measured": "0.0000 mm3 of material in the void"
   },
   {
    "section": "assembly",
-   "name": "pan pivot: thread left in the insert, backed out 1 mm past the springs",
+   "name": "pan pivot: thread left in the inserts, backed out 1 mm past the ring",
    "ok": true,
-   "measured": "8.400 mm (min 4.8)"
+   "measured": "7.925 mm (min 2.4)"
   },
   {
    "section": "assembly",
    "name": "J1: seat to insert top is the design length",
    "ok": true,
-   "measured": "12.900 mm (range 12.85..12.95)"
+   "measured": "8.175 mm (range 8.125..8.225)"
   },
   {
    "section": "assembly",
-   "name": "J1: spring deflection over the tolerance band, share of h0",
+   "name": "J1: ring deflection over the tolerance band, share of h0",
    "ok": true,
-   "measured": "0.422  (range 0.15..0.95)"
+   "measured": "0.607  (range 0.15..0.95)"
   },
   {
    "section": "assembly",
-   "name": "J1: spring deflection, other end of the band",
+   "name": "J1: ring deflection, other end of the band",
    "ok": true,
-   "measured": "0.667  (range 0.15..0.95)"
+   "measured": "0.893  (range 0.15..0.95)"
   },
   {
    "section": "assembly",
-   "name": "J1: stop force over the band (DIN 2093 table)",
+   "name": "J1: stop force over the band (TPU E 20 MPa)",
    "ok": true,
-   "measured": "263 .. 375 N"
+   "measured": "70 .. 104 N"
   },
   {
    "section": "assembly",
    "name": "J1: least stop force covers the rosette at the 2x moment",
    "ok": true,
-   "measured": "262.933 N (min 192.093)"
+   "measured": "70.497 N (min 67.2325)"
   },
   {
    "section": "assembly",
-   "name": "J1 at the most stop force insert pull-out shear at 374.667 N",
+   "name": "J1 at the most stop force insert pull-out shear at 103.673 N",
    "ok": true,
-   "measured": "1.079 MPa (max 1.09697)"
+   "measured": "0.6293 MPa (max 1.09697)"
   },
   {
    "section": "assembly",
-   "name": "J1 seat washer at the most stop force bearing at 374.667 N on 141.9 mm2",
+   "name": "J1 ring on its seat at the most stop force bearing at 103.673 N on 28.0 mm2",
    "ok": true,
-   "measured": "2.641 MPa (max 3.85)"
+   "measured": "3.704 MPa (max 3.85)"
   },
   {
    "section": "assembly",
-   "name": "J1: thread in the insert at the stop",
+   "name": "J1: thread in the last seated insert at the stop",
    "ok": true,
-   "measured": "11.250 mm (min 9)"
+   "measured": "5.300 mm (min 4.5)"
   },
   {
    "section": "assembly",
    "name": "J1: hole past the thread tip (measured)",
    "ok": true,
-   "measured": "1.950 mm (min 0.3)"
+   "measured": "0.900 mm (min 0.3)"
   },
   {
    "section": "assembly",
-   "name": "J1: shoulder stops on the insert, not PETG",
+   "name": "J1: column stops on the insert, not PETG",
    "ok": true,
    "measured": "0.0000 mm3 of material in the void"
   },
   {
    "section": "assembly",
-   "name": "J1: thread left in the insert, backed out 2.2 mm past the springs",
+   "name": "J1: thread left in the inserts, backed out 2.2 mm past the ring",
    "ok": true,
-   "measured": "7.200 mm (min 4.8)"
+   "measured": "6.725 mm (min 2.4)"
   },
   {
    "section": "assembly",
    "name": "J2: seat to insert top is the design length",
    "ok": true,
-   "measured": "12.900 mm (range 12.85..12.95)"
+   "measured": "8.175 mm (range 8.125..8.225)"
   },
   {
    "section": "assembly",
-   "name": "J2: spring deflection over the tolerance band, share of h0",
+   "name": "J2: ring deflection over the tolerance band, share of h0",
    "ok": true,
-   "measured": "0.422  (range 0.15..0.95)"
+   "measured": "0.607  (range 0.15..0.95)"
   },
   {
    "section": "assembly",
-   "name": "J2: spring deflection, other end of the band",
+   "name": "J2: ring deflection, other end of the band",
    "ok": true,
-   "measured": "0.667  (range 0.15..0.95)"
+   "measured": "0.893  (range 0.15..0.95)"
   },
   {
    "section": "assembly",
-   "name": "J2: stop force over the band (DIN 2093 table)",
+   "name": "J2: stop force over the band (TPU E 20 MPa)",
    "ok": true,
-   "measured": "263 .. 375 N"
+   "measured": "70 .. 104 N"
   },
   {
    "section": "assembly",
    "name": "J2: least stop force covers the rosette at the 2x moment",
    "ok": true,
-   "measured": "262.933 N (min 103.629)"
+   "measured": "70.497 N (min 36.2701)"
   },
   {
    "section": "assembly",
-   "name": "J2 at the most stop force insert pull-out shear at 374.667 N",
+   "name": "J2 at the most stop force insert pull-out shear at 103.673 N",
    "ok": true,
-   "measured": "1.079 MPa (max 1.09697)"
+   "measured": "0.6293 MPa (max 1.09697)"
   },
   {
    "section": "assembly",
-   "name": "J2 seat washer at the most stop force bearing at 374.667 N on 145.6 mm2",
+   "name": "J2 ring on its seat at the most stop force bearing at 103.673 N on 29.0 mm2",
    "ok": true,
-   "measured": "2.572 MPa (max 3.85)"
+   "measured": "3.571 MPa (max 3.85)"
   },
   {
    "section": "assembly",
-   "name": "J2: thread in the insert at the stop",
+   "name": "J2: thread in the last seated insert at the stop",
    "ok": true,
-   "measured": "11.250 mm (min 9)"
+   "measured": "5.300 mm (min 4.5)"
   },
   {
    "section": "assembly",
    "name": "J2: hole past the thread tip (measured)",
    "ok": true,
-   "measured": "1.950 mm (min 0.3)"
+   "measured": "0.900 mm (min 0.3)"
   },
   {
    "section": "assembly",
-   "name": "J2: shoulder stops on the insert, not PETG",
+   "name": "J2: column stops on the insert, not PETG",
    "ok": true,
    "measured": "0.0000 mm3 of material in the void"
   },
   {
    "section": "assembly",
-   "name": "J2: thread left in the insert, backed out 2.2 mm past the springs",
+   "name": "J2: thread left in the inserts, backed out 2.2 mm past the ring",
    "ok": true,
-   "measured": "7.200 mm (min 4.8)"
+   "measured": "6.725 mm (min 2.4)"
   },
   {
    "section": "assembly",
    "name": "J3: seat to insert top is the design length",
    "ok": true,
-   "measured": "12.675 mm (range 12.625..12.725)"
+   "measured": "8.070 mm (range 8.02..8.12)"
   },
   {
    "section": "assembly",
-   "name": "J3: spring deflection over the tolerance band, share of h0",
+   "name": "J3: ring deflection over the tolerance band, share of h0",
    "ok": true,
-   "measured": "0.278  (range 0.15..0.95)"
+   "measured": "0.510  (range 0.15..0.95)"
   },
   {
    "section": "assembly",
-   "name": "J3: spring deflection, other end of the band",
+   "name": "J3: ring deflection, other end of the band",
    "ok": true,
-   "measured": "0.611  (range 0.15..0.95)"
+   "measured": "0.890  (range 0.15..0.95)"
   },
   {
    "section": "assembly",
-   "name": "J3: stop force over the band (DIN 2093 table)",
+   "name": "J3: stop force over the band (TPU E 20 MPa)",
    "ok": true,
-   "measured": "187 .. 351 N"
+   "measured": "59 .. 103 N"
   },
   {
    "section": "assembly",
    "name": "J3: least stop force covers ring friction at 2x, tilted 15",
    "ok": true,
-   "measured": "186.667 N (min 145.937)"
+   "measured": "59.162 N (min 50.7862)"
   },
   {
    "section": "assembly",
-   "name": "J3 at the most stop force insert pull-out shear at 351.111 N",
+   "name": "J3 at the most stop force insert pull-out shear at 103.396 N",
    "ok": true,
-   "measured": "1.012 MPa (max 1.09697)"
+   "measured": "0.6276 MPa (max 1.09697)"
   },
   {
    "section": "assembly",
-   "name": "J3 seat washer at the most stop force bearing at 351.111 N on 141.9 mm2",
+   "name": "J3 ring on its seat at the most stop force bearing at 103.396 N on 28.0 mm2",
    "ok": true,
-   "measured": "2.475 MPa (max 3.85)"
+   "measured": "3.694 MPa (max 3.85)"
   },
   {
    "section": "assembly",
-   "name": "J3: thread in the insert at the stop",
+   "name": "J3: thread in the last seated insert at the stop",
    "ok": true,
-   "measured": "11.250 mm (min 9)"
+   "measured": "5.300 mm (min 4.5)"
   },
   {
    "section": "assembly",
    "name": "J3: hole past the thread tip (measured)",
    "ok": true,
-   "measured": "1.950 mm (min 0.3)"
+   "measured": "0.900 mm (min 0.3)"
   },
   {
    "section": "assembly",
-   "name": "J3: shoulder stops on the insert, not PETG",
+   "name": "J3: column stops on the insert, not PETG",
    "ok": true,
    "measured": "0.0000 mm3 of material in the void"
   },
   {
    "section": "assembly",
-   "name": "J3: thread left in the insert, backed out 1 mm past the springs",
+   "name": "J3: thread left in the inserts, backed out 1 mm past the ring",
    "ok": true,
-   "measured": "8.625 mm (min 4.8)"
+   "measured": "8.030 mm (min 2.4)"
   },
   {
    "section": "assembly",
@@ -1208,7 +1292,7 @@
    "section": "assembly",
    "name": "hero assembly: clash matrix",
    "ok": true,
-   "measured": "93 solids, 170 pairs checked, worst 0.00e+00 mm3"
+   "measured": "85 solids, 140 pairs checked, worst 0.00e+00 mm3"
   },
   {
    "section": "assembly",
@@ -1328,79 +1412,79 @@
    "section": "assembly",
    "name": "collar back, bore to pivot sustained, along layers",
    "ok": true,
-   "measured": "0.104 MPa (bending 0.103, torsion 0.009; max 3.85)"
+   "measured": "0.034 MPa (bending 0.033, torsion 0.003; max 3.85)"
   },
   {
    "section": "assembly",
    "name": "collar back, bore to pivot peak (2x), along layers",
    "ok": true,
-   "measured": "0.208 MPa (bending 0.206, torsion 0.018; max 9.62)"
+   "measured": "0.068 MPa (bending 0.067, torsion 0.007; max 9.62)"
   },
   {
    "section": "assembly",
    "name": "arm_base neck sustained, across layers",
    "ok": true,
-   "measured": "1.048 MPa (bending 1.048, torsion 0.000; max 1.9)"
+   "measured": "0.367 MPa (bending 0.367, torsion 0.000; max 1.9)"
   },
   {
    "section": "assembly",
    "name": "arm_base neck peak (2x), across layers",
    "ok": true,
-   "measured": "2.096 MPa (bending 2.096, torsion 0.000; max 4.75)"
+   "measured": "0.734 MPa (bending 0.734, torsion 0.000; max 4.75)"
   },
   {
    "section": "assembly",
    "name": "arm_link waist sustained, along layers",
    "ok": true,
-   "measured": "1.344 MPa (bending 1.151, torsion 0.400; max 3.85)"
+   "measured": "0.574 MPa (bending 0.473, torsion 0.187; max 3.85)"
   },
   {
    "section": "assembly",
    "name": "arm_link waist peak (2x), along layers",
    "ok": true,
-   "measured": "2.688 MPa (bending 2.303, torsion 0.801; max 9.62)"
+   "measured": "1.148 MPa (bending 0.947, torsion 0.375; max 9.62)"
   },
   {
    "section": "assembly",
    "name": "arm_tip waist sustained, along layers",
    "ok": true,
-   "measured": "0.626 MPa (bending 0.463, torsion 0.244; max 3.85)"
+   "measured": "0.286 MPa (bending 0.190, torsion 0.123; max 3.85)"
   },
   {
    "section": "assembly",
    "name": "arm_tip waist peak (2x), along layers",
    "ok": true,
-   "measured": "1.252 MPa (bending 0.925, torsion 0.487; max 9.62)"
+   "measured": "0.571 MPa (bending 0.380, torsion 0.246; max 9.62)"
   },
   {
    "section": "assembly",
    "name": "arm_head block over J3 sustained, along layers",
    "ok": true,
-   "measured": "0.433 MPa (bending 0.433, torsion 0.000; max 3.85)"
+   "measured": "0.202 MPa (bending 0.202, torsion 0.000; max 3.85)"
   },
   {
    "section": "assembly",
    "name": "arm_head block over J3 peak (2x), along layers",
    "ok": true,
-   "measured": "0.865 MPa (bending 0.865, torsion 0.000; max 9.62)"
+   "measured": "0.404 MPa (bending 0.404, torsion 0.000; max 9.62)"
   },
   {
    "section": "assembly",
    "name": "arm_head platform root sustained, along layers",
    "ok": true,
-   "measured": "0.747 MPa (bending 0.637, torsion 0.225; max 3.85)"
+   "measured": "0.261 MPa (bending 0.223, torsion 0.079; max 3.85)"
   },
   {
    "section": "assembly",
    "name": "arm_head platform root peak (2x), along layers",
    "ok": true,
-   "measured": "1.494 MPa (bending 1.273, torsion 0.451; max 9.62)"
+   "measured": "0.523 MPa (bending 0.446, torsion 0.158; max 9.62)"
   },
   {
    "section": "assembly",
    "name": "column top limit for the hero pose (from the collar bottom)",
    "ok": true,
-   "measured": "181.542 mm (min 100)"
+   "measured": "181.554 mm (min 100)"
   },
   {
    "section": "assembly",
@@ -1412,13 +1496,13 @@
    "section": "assembly",
    "name": "pan drag with the pivot stopped (estimated mu 0.2)",
    "ok": true,
-   "measured": "0.62 Nm at the least stop force"
+   "measured": "0.15 Nm at the least stop force"
   },
   {
    "section": "assembly",
    "name": "pan sweep: hero pose clear",
    "ok": true,
-   "measured": "clear at 0..30, 150..195, 270..270, 330..345 deg"
+   "measured": "clear at 0..30, 150..195, 255..345 deg"
   },
   {
    "section": "assembly",
@@ -1460,25 +1544,25 @@
    "section": "export collar_front",
    "name": "STEP round trip volume",
    "ok": true,
-   "measured": "5.70e-08 (max 5e-3)"
+   "measured": "6.70e-08 (max 5e-3)"
   },
   {
    "section": "export collar_front",
    "name": "3MF read back volume",
    "ok": true,
-   "measured": "3.66e-04 (max 1e-2)"
+   "measured": "4.39e-04 (max 1e-2)"
   },
   {
    "section": "export collar_back",
    "name": "STEP round trip volume",
    "ok": true,
-   "measured": "2.22e-08 (max 5e-3)"
+   "measured": "1.71e-08 (max 5e-3)"
   },
   {
    "section": "export collar_back",
    "name": "3MF read back volume",
    "ok": true,
-   "measured": "1.52e-04 (max 1e-2)"
+   "measured": "2.14e-04 (max 1e-2)"
   },
   {
    "section": "export liner_front",
@@ -1508,67 +1592,79 @@
    "section": "export arm_base",
    "name": "STEP round trip volume",
    "ok": true,
-   "measured": "8.23e-10 (max 5e-3)"
+   "measured": "6.28e-09 (max 5e-3)"
   },
   {
    "section": "export arm_base",
    "name": "3MF read back volume",
    "ok": true,
-   "measured": "4.70e-04 (max 1e-2)"
+   "measured": "4.23e-04 (max 1e-2)"
   },
   {
    "section": "export arm_link",
    "name": "STEP round trip volume",
    "ok": true,
-   "measured": "3.41e-12 (max 5e-3)"
+   "measured": "3.56e-12 (max 5e-3)"
   },
   {
    "section": "export arm_link",
    "name": "3MF read back volume",
    "ok": true,
-   "measured": "2.20e-04 (max 1e-2)"
+   "measured": "2.31e-04 (max 1e-2)"
   },
   {
    "section": "export arm_tip",
    "name": "STEP round trip volume",
    "ok": true,
-   "measured": "2.57e-11 (max 5e-3)"
+   "measured": "2.67e-11 (max 5e-3)"
   },
   {
    "section": "export arm_tip",
    "name": "3MF read back volume",
    "ok": true,
-   "measured": "2.18e-04 (max 1e-2)"
+   "measured": "2.29e-04 (max 1e-2)"
   },
   {
    "section": "export arm_head",
    "name": "STEP round trip volume",
    "ok": true,
-   "measured": "3.01e-08 (max 5e-3)"
+   "measured": "3.43e-08 (max 5e-3)"
   },
   {
    "section": "export arm_head",
    "name": "3MF read back volume",
    "ok": true,
-   "measured": "4.30e-05 (max 1e-2)"
+   "measured": "4.93e-05 (max 1e-2)"
   },
   {
    "section": "export knob",
    "name": "STEP round trip volume",
    "ok": true,
-   "measured": "4.94e-14 (max 5e-3)"
+   "measured": "2.73e-14 (max 5e-3)"
   },
   {
    "section": "export knob",
    "name": "3MF read back volume",
    "ok": true,
-   "measured": "5.72e-04 (max 1e-2)"
+   "measured": "6.27e-04 (max 1e-2)"
+  },
+  {
+   "section": "export pivot_knob",
+   "name": "STEP round trip volume",
+   "ok": true,
+   "measured": "2.34e-14 (max 5e-3)"
+  },
+  {
+   "section": "export pivot_knob",
+   "name": "3MF read back volume",
+   "ok": true,
+   "measured": "4.51e-04 (max 1e-2)"
   },
   {
    "section": "export j3_ring",
    "name": "STEP round trip volume",
    "ok": true,
-   "measured": "2.21e-14 (max 5e-3)"
+   "measured": "2.25e-14 (max 5e-3)"
   },
   {
    "section": "export j3_ring",
@@ -1577,76 +1673,100 @@
    "measured": "4.14e-04 (max 1e-2)"
   },
   {
+   "section": "export joint_ring",
+   "name": "STEP round trip volume",
+   "ok": true,
+   "measured": "2.18e-14 (max 5e-3)"
+  },
+  {
+   "section": "export joint_ring",
+   "name": "3MF read back volume",
+   "ok": true,
+   "measured": "4.14e-04 (max 1e-2)"
+  },
+  {
+   "section": "export seam_ring",
+   "name": "STEP round trip volume",
+   "ok": true,
+   "measured": "2.19e-14 (max 5e-3)"
+  },
+  {
+   "section": "export seam_ring",
+   "name": "3MF read back volume",
+   "ok": true,
+   "measured": "4.14e-04 (max 1e-2)"
+  },
+  {
    "section": "export seam_cap_1",
    "name": "STEP round trip volume",
    "ok": true,
-   "measured": "9.52e-07 (max 5e-3)"
+   "measured": "1.33e-06 (max 5e-3)"
   },
   {
    "section": "export seam_cap_1",
    "name": "3MF read back volume",
    "ok": true,
-   "measured": "6.99e-04 (max 1e-2)"
+   "measured": "4.81e-04 (max 1e-2)"
   },
   {
    "section": "export seam_cap_2",
    "name": "STEP round trip volume",
    "ok": true,
-   "measured": "1.12e-06 (max 5e-3)"
+   "measured": "1.34e-06 (max 5e-3)"
   },
   {
    "section": "export seam_cap_2",
    "name": "3MF read back volume",
    "ok": true,
-   "measured": "7.04e-04 (max 1e-2)"
+   "measured": "4.85e-04 (max 1e-2)"
   },
   {
    "section": "export seam_cap_3",
    "name": "STEP round trip volume",
    "ok": true,
-   "measured": "2.69e-07 (max 5e-3)"
+   "measured": "2.99e-06 (max 5e-3)"
   },
   {
    "section": "export seam_cap_3",
    "name": "3MF read back volume",
    "ok": true,
-   "measured": "6.72e-04 (max 1e-2)"
+   "measured": "4.83e-04 (max 1e-2)"
   },
   {
    "section": "export seam_cap_4",
    "name": "STEP round trip volume",
    "ok": true,
-   "measured": "1.39e-06 (max 5e-3)"
+   "measured": "2.78e-06 (max 5e-3)"
   },
   {
    "section": "export seam_cap_4",
    "name": "3MF read back volume",
    "ok": true,
-   "measured": "6.46e-04 (max 1e-2)"
+   "measured": "5.00e-04 (max 1e-2)"
   },
   {
    "section": "export coupon_collar_front",
    "name": "STEP round trip volume",
    "ok": true,
-   "measured": "2.04e-08 (max 5e-3)"
+   "measured": "2.23e-08 (max 5e-3)"
   },
   {
    "section": "export coupon_collar_front",
    "name": "3MF read back volume",
    "ok": true,
-   "measured": "4.15e-04 (max 1e-2)"
+   "measured": "4.73e-04 (max 1e-2)"
   },
   {
    "section": "export coupon_collar_back",
    "name": "STEP round trip volume",
    "ok": true,
-   "measured": "1.87e-08 (max 5e-3)"
+   "measured": "1.98e-08 (max 5e-3)"
   },
   {
    "section": "export coupon_collar_back",
    "name": "3MF read back volume",
    "ok": true,
-   "measured": "7.99e-05 (max 1e-2)"
+   "measured": "6.75e-05 (max 1e-2)"
   },
   {
    "section": "export coupon_liner_front",
@@ -1676,25 +1796,25 @@
    "section": "export coupon_rosette_base",
    "name": "STEP round trip volume",
    "ok": true,
-   "measured": "2.92e-09 (max 5e-3)"
+   "measured": "2.80e-09 (max 5e-3)"
   },
   {
    "section": "export coupon_rosette_base",
    "name": "3MF read back volume",
    "ok": true,
-   "measured": "7.60e-04 (max 1e-2)"
+   "measured": "7.39e-04 (max 1e-2)"
   },
   {
    "section": "export coupon_rosette_link",
    "name": "STEP round trip volume",
    "ok": true,
-   "measured": "1.14e-14 (max 5e-3)"
+   "measured": "5.08e-15 (max 5e-3)"
   },
   {
    "section": "export coupon_rosette_link",
    "name": "3MF read back volume",
    "ok": true,
-   "measured": "3.70e-04 (max 1e-2)"
+   "measured": "3.77e-04 (max 1e-2)"
   }
  ]
 }

@@ -16,65 +16,36 @@ INCH = 25.4
 
 
 @dataclass(frozen=True, slots=True)
-class ShoulderScrew:
-    """ISO 7379 hexagon socket shoulder screw. `stock` lists shoulder lengths l1.
+class TpuRing:
+    """Printed TPU 95A ring: a stop's spring. Linear at TPU_E, used up to h0.
 
-    The shoulder is the stop: tightened, its end lands on the brass insert, so the bolt
-    loop closes through steel and brass, never through PETG.
+    h0 is the deflection at RING_STRAIN_MAX, so the ring's own stress on the PETG under
+    it stays near the bearing limit.
     """
 
     name: str
-    standard: str
-    d: float  # thread
-    pitch: float
-    shoulder_d: float
-    head_d: float
-    head_k: float
-    key: float
-    thread_b: float  # thread length past the shoulder end (b max)
-    stock: tuple[float, ...]
-    l1_plus: float  # l1 tolerance is 0 / +l1_plus
-    source: str
-
-    def stock_at_least(self, length: float) -> float:
-        for size in self.stock:
-            if size >= length - 1e-9:
-                return size
-        raise ValueError(f"no stock {self.name} covers {length:.2f} mm")
-
-
-@dataclass(frozen=True, slots=True)
-class DiscSpring:
-    """DIN 2093 disc spring. `table` is (s / h0, force N) as published, s the deflection."""
-
-    name: str
-    standard: str
     outer: float
     inner: float
-    t: float
-    h0: float
-    table: tuple[tuple[float, float], ...]
-    source: str
+    free_height: float  # as printed
 
     @property
-    def free_height(self) -> float:
-        return self.t + self.h0
+    def area(self) -> float:
+        return math.pi / 4 * (self.outer**2 - self.inner**2)
+
+    @property
+    def h0(self) -> float:
+        return RING_STRAIN_MAX * self.free_height
 
     def force(self, deflection: float) -> float:
-        """Force at `deflection` (mm), linear between the published points."""
-        share = deflection / self.h0
-        if share < 0 or share > 1.0 + 1e-9:
+        """Force at `deflection` (mm): E times the area times the strain."""
+        if deflection < 0 or deflection > self.h0 + 1e-9:
             raise ValueError(f"{self.name}: deflection {deflection:.3f} outside 0..h0")
-        points = ((0.0, 0.0), *self.table)
-        for (s0, f0), (s1, f1) in zip(points, points[1:]):
-            if share <= s1 + 1e-12:
-                return f0 + (f1 - f0) * (share - s0) / (s1 - s0)
-        return points[-1][1]
+        return TPU_E * self.area * deflection / self.free_height
 
 
 @dataclass(frozen=True, slots=True)
 class Screw:
-    """Socket head cap screw (ASME B18.3 here: the camera screw)."""
+    """Socket screw: the camera's ASME B18.3 cap screw, and the M3 countersunk stop screw."""
 
     name: str
     standard: str
@@ -119,29 +90,6 @@ class Insert:
     source: str
 
 
-# fasten.it ISO 7379 table: M6 ds 8, b max 11.25, dk max 13, k max 5.5, s 4;
-# M5 ds 6.5, b max 9.75, dk max 10, k max 4.5, s 3. Lengths: fasten.it nominal list.
-# l1 tolerance 0/+0.25: Elesa and Misumi ISO 7379 sheets.
-SHOULDER_M6 = ShoulderScrew(
-    "M6 shoulder screw, 8 mm shoulder", "ISO 7379", 6.0, 1.0, 8.0, 13.0, 5.5, 4.0, 11.25,
-    (10, 12, 16, 20, 25, 30, 35, 40, 50, 60), 0.25, "fasten.it ISO 7379; Elesa ISO 7379",
-)
-SHOULDER_M5 = ShoulderScrew(
-    "M5 shoulder screw, 6.5 mm shoulder", "ISO 7379", 5.0, 0.8, 6.5, 10.0, 4.5, 3.0, 9.75,
-    (10, 12, 16, 20, 25, 30, 35, 40), 0.25, "fasten.it ISO 7379; Elesa ISO 7379",
-)
-
-# fasten.it DIN 2093 table (DIN 2093 is replaced by DIN EN 16983 with the same sizes).
-# Forces at s = 0.25, 0.5, 0.75 and 1.0 h0.
-SPRING_B16 = DiscSpring(
-    "disc spring 16 x 8.2 x 0.6", "DIN 2093 B", 16.0, 8.2, 0.6, 0.45,
-    ((0.25, 172.0), (0.5, 304.0), (0.75, 410.0), (1.0, 503.0)), "fasten.it DIN 2093 table",
-)
-SPRING_C14 = DiscSpring(
-    "disc spring 14 x 7.2 x 0.35", "DIN 2093 C", 14.0, 7.2, 0.35, 0.45,
-    ((0.25, 68.0), (0.5, 106.0), (0.75, 123.0), (1.0, 131.0)), "fasten.it DIN 2093 table",
-)
-
 QUARTER_SHCS = Screw(
     "1/4\"-20 socket head cap screw", "ASME B18.3", 0.25 * INCH, INCH / 20, 0.375 * INCH,
     0.36 * INCH, 0.25 * INCH, 0.1875 * INCH,
@@ -149,21 +97,39 @@ QUARTER_SHCS = Screw(
     "Westfield ASME B18.3 table",
 )
 
-# Westfield ISO 7089: M8 8.4 / 16 / 1.6.
-WASHER_M8 = Washer("M8 washer", "ISO 7089", 8.4, 16.0, 1.6, "Westfield ISO 7089")
 # fasten.it DIN EN ISO 7093-1 table: M6 6.4 / 18 / 1.6 (Keller & Kalmbach sheet agrees).
 WASHER_M6_LARGE = Washer("M6 large washer", "ISO 7093-1", 6.4, 18.0, 1.6,
                          "fasten.it ISO 7093-1 table; Keller & Kalmbach")
 
-# 3djake ruthex tables: M5 D1 7.1, D3 6.4, L 9.5, W min 2.6; M6 D1 8.7, D3 8.0, L 12.7,
-# W min 3.3. D1 is read as the knurl and D3 as the hole (RS PRO M5 sheet: hole 6.4 for a
-# 7.1 body). Minor diameters: ISO 965-1 D1.
-INSERT_M5 = Insert("M5 heat-set insert", "ruthex RX-M5x9.5", 7.1, 6.4, 9.5, 2.6, 4.134,
-                   "3djake ruthex RX-M5x9.5 table")
-INSERT_M6 = Insert("M6 heat-set insert", "ruthex RX-M6x12.7", 8.7, 8.0, 12.7, 3.3, 4.917,
-                   "3djake ruthex RX-M6x12.7 table")
+# The stops use only the M3 parts in stock: countersunk screws to 30 mm, 8 mm washers and
+# heat-set inserts. Loose inserts threaded on under the head washer are the shoulder.
+# ISO 10642 M3: k max 1.86, key 2. Head 6 mm and washer OD 8 measured with calipers; the
+# screws are threaded to the head (a plain shank would stop the loose inserts).
+CSK_M3 = Screw("M3 countersunk socket screw", "ISO 10642", 3.0, 0.5, 6.0, 6.0, 1.86, 2.0,
+               (8, 10, 12, 16, 20, 25, 30), 0.42,
+               "ISO 10642; stock to 30 mm, head 6 mm measured")
+# estimated: hole 3.2 and thickness 0.5 (ISO 7089 M3); confirm with calipers.
+WASHER_M3 = Washer("M3 washer, 8 mm", "stock", 3.2, 8.0, 0.5,
+                   "OD 8 measured; ID and thickness ISO 7089 M3")
+# 3djake ruthex table: M3 D1 4.6, D3 4.0, L 5.7, W min 1.6. D1 is read as the knurl and D3
+# as the hole, as for M5 and M6. Minor diameter: ISO 965-1 D1. estimated for the inserts in
+# stock (double knurl, about as long as wide): measure one and change this line.
+INSERT_M3 = Insert("M3 heat-set insert", "ruthex RX-M3x5.7", 4.6, 4.0, 5.7, 1.6, 2.459,
+                   "3djake ruthex RX-M3x5.7 table")
+INSERT_LENGTH_TOL = 0.05  # estimated: +- per insert, so a column of k varies k times this
 
-SHOULDER_CLEAR = 0.4  # shoulder bore over the f9 shoulder: ISO 273 fine series spacing
+# TPU 95A spring rings. Makers publish E from 10 to 30 MPa. estimated: 20, confirm on the
+# rosette coupon. At 0.2 strain a ring presses 4 MPa on the PETG under it.
+TPU_E = 20.0
+RING_STRAIN_MAX = 0.2
+BULGE_ROOM = 0.4  # radial room round a ring for its bulge at the stop
+
+SHOULDER_CLEAR = 0.4  # bore over the loose-insert column
+COLUMN_BORE = INSERT_M3.outer_d + SHOULDER_CLEAR
+# The head washer carries each ring, so a ring is no wider than it. The bore clears the
+# column. The seam ring is taller: it follows rib crush and the column's size band.
+JOINT_RING = TpuRing("joint spring ring", WASHER_M3.outer, COLUMN_BORE + 0.2, 10.5)
+SEAM_RING = TpuRing("seam spring ring", WASHER_M3.outer, COLUMN_BORE + 0.2, 12.0)
 QUARTER_CLEAR = 6.6
 LEAD_IN = 0.4
 INSERT_SINK = 0.2  # insert top below its face: the shoulder lands on brass, not on PETG
@@ -235,9 +201,9 @@ class Params:
 
     # Arm.
     knuckle_r: float = 15.5
-    link_t: float = 14.0  # the far knuckle holds a 12.9 mm insert hole and a 1.1 floor
+    link_t: float = 14.0  # unused: arm.link_t() derives the knuckle from the stop
     teeth: int = 24
-    rosette_r_in: float = 7.7  # insert knurl 4.35 + maker wall 3.3, then the teeth
+    rosette_r_in: float = 7.7  # over the insert knurl 2.3 + maker wall 1.6, then the teeth
     rosette_r_out: float = 13.0
     tooth_trunc: float = 0.15
     flank_fit: float = 0.10
@@ -253,8 +219,9 @@ class Params:
     folded_angles: tuple[float, float, float] = (90.0, 300.0, 0.0)
     hero_pan: float = 0.0
 
-    # Load case (estimated: ZV-E10 343 g with battery, plus a lens and margin).
-    payload_kg: float = 1.0
+    # Load case. The M3 stops cap it: a TPU ring under an 8 mm washer pushes at most 110 N
+    # on the PETG. ZV-E10 343 g with battery; with the 116 g kit lens it is 0.46 kg.
+    payload_kg: float = 0.35
 
     # Install: the column top above the collar bottom face (assembly.column_rows).
     column_top_z: float = 100.0
@@ -280,7 +247,7 @@ class Params:
             raise ValueError("a seam screw is outside the collar height")
         if self.rosette_r_out >= self.knuckle_r:
             raise ValueError("rosette does not fit on the knuckle")
-        if self.rosette_r_in < INSERT_M6.outer_d / 2 + INSERT_M6.wall_min:
+        if self.rosette_r_in < INSERT_M3.outer_d / 2 + INSERT_M3.wall_min:
             raise ValueError("rosette teeth cut into the insert's maker wall")
         if any(angle % 15 for angle in (*self.hero_angles[:2], *self.folded_angles[:2])):
             raise ValueError("rosette joint angles must sit on the 15 degree index")
@@ -305,15 +272,17 @@ class Params:
 
     @property
     def seam_x(self) -> float:
-        """The wider of: the shoulder bore with PETG_WALL, the insert with its maker wall."""
-        shank = PETG_WALL + (SHOULDER_M5.shoulder_d + SHOULDER_CLEAR) / 2
-        insert = INSERT_M5.wall_min + INSERT_M5.outer_d / 2
-        return self.bore_half_w + max(shank, insert)
+        """The widest of: the column bore with PETG_WALL, the insert with its maker wall, and
+        the counterbore with PETG_WALL (it runs beside the column bore)."""
+        shank = PETG_WALL + COLUMN_BORE / 2
+        insert = INSERT_M3.wall_min + INSERT_M3.outer_d / 2
+        counterbore = PETG_WALL + self.seam_bore_d / 2
+        return self.bore_half_w + max(shank, insert, counterbore)
 
     @property
     def seam_bore_d(self) -> float:
-        """Counterbore for the seam washer, springs and head."""
-        return WASHER_M8.outer + 0.4
+        """Counterbore for the seam ring, its washer and the head."""
+        return max(WASHER_M3.outer, SEAM_RING.outer) + 2 * BULGE_ROOM
 
     @property
     def outer_half_w(self) -> float:

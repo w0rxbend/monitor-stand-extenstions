@@ -10,9 +10,9 @@ body, so the two shells read as one turned-looking object with a single parting 
 
 Load. The PETG shell carries the clamp. TPU 95A loses 30-38 % of its compression to set
 (Essentium, BASF TDS), so the liner is only a 2 mm grip layer with 45 degree V ribs, and
-the seam stops (stops.py) push with six flat DIN 2093 C springs each: the clamp force
-stays near constant while the ribs creep or the column runs a little large or small.
-The seam shoulder screws enter from the back (+Y, away from the monitor) and stop on M5
+the seam stops (stops.py) push with a tall TPU ring each: the clamp force follows the
+ribs as they creep and the column as it runs a little large or small. The M3 seam screws
+enter from the back (+Y, away from the monitor) and their insert columns stop on two M3
 inserts in the front shell's seam face. Nothing shows on the front.
 """
 
@@ -20,9 +20,8 @@ from functools import cache
 
 from build123d import Face, Part, Pos, RectangleRounded, Vector, Wire, extrude, loft
 
-from holder.arm import SPOT, knob_d, pivot_stop
+from holder.arm import SPOT, SPOT_D, knob_d, pivot_seat_z
 from holder.common import (
-    MODEL_GAP,
     Check,
     SeatedInsert,
     at_least,
@@ -38,14 +37,13 @@ from holder.common import (
 )
 from holder.form import BedLead, Roll, Turtle, curvature_jumps, g2_skin
 from holder.params import (
-    INSERT_M5,
-    INSERT_SINK,
+    COLUMN_BORE,
+    CSK_M3,
+    INSERT_M3,
     MATERIALS,
     PETG_WALL,
-    SHOULDER_CLEAR,
-    SHOULDER_M5,
-    SPRING_C14,
-    WASHER_M8,
+    SEAM_RING,
+    WASHER_M3,
     Params,
 )
 from holder.stops import Placed, StopSpec
@@ -55,19 +53,21 @@ PRINT = {
     "collar_back": (0, 0, 1),
     "liner_front": (0, 0, -1),
     "liner_back": (0, 0, -1),
+    "seam_ring": (0, 0, -1),
     **{f"seam_cap_{k}": (0, -1, 0) for k in range(1, 5)},
 }
 MATERIAL = {"collar_front": "PETG", "collar_back": "PETG",
-            "liner_front": "TPU95A", "liner_back": "TPU95A",
+            "liner_front": "TPU95A", "liner_back": "TPU95A", "seam_ring": "TPU95A",
             **{f"seam_cap_{k}": "TPU95A" for k in range(1, 5)}}
 TOP = BedLead(1.0, 3.0)  # the top face prints on the bed
 BOTTOM = Roll(6.0)
 FRONT_CORNER = (16.0, 14.0)  # quarter ellipse: along the front, up the side
 BACK_START = 36.0  # the half-ellipse back starts here: behind the seam counterbore mouths
 PLAN_TRIM = 3.0
-SEAM_SPRINGS = 6
-SEAM_TARGET = 0.75  # at liner contact, nominal column
-SEAM_L1 = 35.0
+SEAM_TARGET = 0.675  # at liner contact, nominal column
+SEAM_SCREW = 30.0
+SEAM_COLUMN = 3
+SEAM_SEATED = 2  # the ring's band is wide: its top end needs two inserts' pull-out
 LINER_END_GAP = 0.15
 LINER_OUTER_GAP = 0.05
 RIB_OVERLAP = 0.05
@@ -143,8 +143,8 @@ def _half(body: Part, sign: float, spec: Params) -> Part:
 
 
 def seam_stop() -> StopSpec:
-    return StopSpec("seam", SHOULDER_M5, SPRING_C14, SEAM_SPRINGS, None, WASHER_M8,
-                    INSERT_M5, SEAM_TARGET, SEAM_L1)
+    return StopSpec("seam", CSK_M3, SEAM_SCREW, SEAM_COLUMN, SEAM_RING, WASHER_M3, INSERT_M3,
+                    SEAM_SEATED, SEAM_TARGET)
 
 
 def seam_points(spec: Params) -> list[tuple[float, float]]:
@@ -172,13 +172,13 @@ def seam_stops(spec: Params) -> list[Placed]:
 def seam_inserts(spec: Params) -> list[SeatedInsert]:
     """The inserts in the front shell's part frame, pressed from its seam face."""
     face_y = -spec.seam_gap / 2
-    return [SeatedInsert(f"seam ({x:+.1f}, z {z:g})", INSERT_M5, Vector(x, face_y, z),
-                         Vector(0, -1, 0), 0.8) for x, z in seam_points(spec)]
+    return [seam_stop().seated_insert(f"seam ({x:+.1f}, z {z:g})", Vector(x, face_y, z),
+                                      Vector(0, -1, 0), 0.8) for x, z in seam_points(spec)]
 
 
 def seam_bore(spec: Params, x: float, z: float) -> Part:
-    """Counterbore for the seat washer, springs and head, from the seat out the back."""
-    return flat_teardrop_rod(spec.seam_bore_d, 40.0, Vector(x, seam_seat_y(spec), z),
+    """Counterbore for the ring, its washer and the head, from the seat out the back."""
+    return flat_teardrop_rod(spec.seam_bore_d, 80.0, Vector(x, seam_seat_y(spec), z),
                              (0, 1, 0), UP)
 
 
@@ -186,7 +186,7 @@ def seam_cap(spec: Params, x: float, z: float) -> Part:
     """TPU cover for a seam counterbore, cut from the collar's own skin: flush, so the back
     reads as one surface. It sits clear of the screw head over the whole seam travel."""
     stop = seam_stop()
-    inner = seam_seat_y(spec) + stop.above_seat + stop.screw.head_k + CAP_ROOM
+    inner = seam_seat_y(spec) + stop.above_seat + stop.head_k + CAP_ROOM
     plug = flat_teardrop_rod(spec.seam_bore_d + 2 * CAP_PRESS, 60.0, Vector(x, inner, z),
                              (0, 1, 0), UP)
     return plug & skin(spec)
@@ -195,6 +195,23 @@ def seam_cap(spec: Params, x: float, z: float) -> Part:
 def seam_caps(spec: Params) -> list[Part]:
     return [named(seam_cap(spec, x, z), f"seam_cap_{k + 1}")
             for k, (x, z) in enumerate(seam_points(spec))]
+
+
+def build_seam_ring() -> Part:
+    """The seam stop's TPU spring ring, at its free height."""
+    ring = rod(SEAM_RING.outer, SEAM_RING.free_height, (0, 0, 0), (0, 0, 1))
+    ring -= rod(SEAM_RING.inner, SEAM_RING.free_height + 2, (0, 0, -1), (0, 0, 1))
+    return named(ring, "seam_ring")
+
+
+def checks_seam_ring(part: Part, spec: Params) -> list[Check]:
+    rows = [one_solid(part)]
+    rows += overhang_rows(print_orientation(part, PRINT["seam_ring"]), part.label)
+    rows.append(at_least("seam_ring radial wall", (SEAM_RING.outer - SEAM_RING.inner) / 2,
+                         MATERIALS["TPU95A"]["wall_min"]))
+    rows.append(at_least("seam_ring bore over the column", SEAM_RING.inner
+                         - INSERT_M3.outer_d, 0.4))
+    return rows
 
 
 def checks_cap(part: Part, spec: Params) -> list[Check]:
@@ -206,7 +223,7 @@ def checks_cap(part: Part, spec: Params) -> list[Check]:
 
 
 def seam_shank(spec: Params, x: float, z: float) -> Part:
-    d = SHOULDER_M5.shoulder_d + SHOULDER_CLEAR
+    d = COLUMN_BORE
     start = Vector(x, spec.seam_gap / 2 - 1.0, z)
     return teardrop_rod(d, seam_seat_y(spec) - start.Y + 1.0, start, (0, 1, 0), UP)
 
@@ -215,20 +232,14 @@ def seam_shank(spec: Params, x: float, z: float) -> Part:
 
 
 def pivot_cutters(spec: Params, seat_z: float, spot: float, recess_d: float) -> list[Part]:
-    """Shoulder bore up through the tail, the seat washer's spot face, the knob recess."""
+    """Column bore up through the tail, the ring's spot face, the knob recess."""
     x, y = 0.0, spec.pivot_y
-    return [rod(8.4, spec.collar_h + 2, (x, y, -1), (0, 0, 1)),
-            rod(WASHER_M8.outer + 0.4, spot + 0.01, (x, y, seat_z - spot), (0, 0, 1)),
+    return [rod(COLUMN_BORE, spec.collar_h + 2, (x, y, -1), (0, 0, 1)),
+            rod(SPOT_D, spot + 0.01, (x, y, seat_z - spot - 0.01), (0, 0, 1)),
             rod(recess_d, seat_z - spot + 1, (x, y, -1), (0, 0, 1))]
 
 
 # --- Build ---------------------------------------------------------------------------------------
-
-
-def pivot_seat_z(spec: Params) -> float:
-    """Seat washer face under the tail: the pivot stop's clamped length below the insert
-    top, which sits INSERT_SINK into the pedestal resting MODEL_GAP above the collar."""
-    return spec.collar_h + MODEL_GAP + INSERT_SINK - pivot_stop().clamped
 
 
 def build_shells(spec: Params) -> tuple[Part, Part]:
@@ -328,7 +339,7 @@ def checks_back(part: Part, spec: Params) -> list[Check]:
                          low - spec.seam_bore_d / 2, PETG_WALL))
     rows.append(at_least("PETG over the upper seam counterbore",
                          spec.collar_h - high - spec.seam_bore_d / 2, PETG_WALL))
-    pivot = rod(8.4, spec.collar_h, (0, spec.pivot_y, 0), (0, 0, 1))
+    pivot = rod(COLUMN_BORE, spec.collar_h, (0, spec.pivot_y, 0), (0, 0, 1))
     rows.append(at_least("pivot bore wall to the column bore", pivot.distance_to(bore),
                          PETG_WALL))
     return rows

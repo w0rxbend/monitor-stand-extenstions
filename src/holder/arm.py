@@ -5,9 +5,11 @@ J1 and J2 are 24 tooth Hirth rosettes (15 degree index) that set reach and heigh
 a smooth friction joint on a TPU ring: fine tilt. Every tilt axis is horizontal for any
 pan angle, so the horizon stays level without a roll joint.
 
-Fasteners. Every joint is a spring stop (stops.py): an ISO 7379 shoulder screw whose
-knurled head is melted into a knob, five DIN 2093 springs hidden in a 2.5 mm spot face
-under the knob, and an M6 heat-set insert in the far part. Turn the knob until it stops.
+Fasteners. Every joint is a spring stop (stops.py): an M3 countersunk screw whose head
+is melted into a knob, an 8 mm washer, three loose inserts as the shoulder, a TPU ring
+hidden in a spot face under the knob, and two M3 heat-set inserts in the far part. Turn
+the knob until it stops. The pan pivot's knob is long: its screw head sits high in the
+collar's tail, and the knob reaches down out of it.
 
 Form. The pedestal is one turned profile of exact conics (a ball, a circular waist, a
 quarter-ellipse flare, an elliptic foot shoulder) joined G2, with one milled J1 flat.
@@ -47,6 +49,7 @@ from build123d import (
 )
 
 from holder.common import (
+    MODEL_GAP,
     Check,
     SeatedInsert,
     at_least,
@@ -69,16 +72,18 @@ from holder.form import (
     revolved,
 )
 from holder.params import (
-    INSERT_M6,
+    BULGE_ROOM,
+    COLUMN_BORE,
+    CSK_M3,
+    INSERT_M3,
     INSERT_SINK,
+    JOINT_RING,
     PETG_WALL,
     PLATE_UNDER_HEAD,
     QUARTER_CLEAR,
     QUARTER_WASHER_SEAT,
     RING_T,
-    SHOULDER_M6,
-    SPRING_B16,
-    WASHER_M8,
+    WASHER_M3,
     ZVE10_BODY,
     ZVE10_SOCKET,
     Params,
@@ -91,9 +96,11 @@ PRINT = {
     "arm_tip": (1, 0, 0),
     "arm_head": (0, 1, 0),
     "knob": (0, 0, -1),
+    "pivot_knob": (0, 0, -1),
+    "joint_ring": (0, 0, -1),
     "j3_ring": (0, 0, -1),
 }
-MATERIAL = {**dict.fromkeys(PRINT, "PETG"), "j3_ring": "TPU95A"}
+MATERIAL = {**dict.fromkeys(PRINT, "PETG"), "j3_ring": "TPU95A", "joint_ring": "TPU95A"}
 BASE_PHASE = 11.25  # crests toward +X
 LINK_PHASE = 3.75  # crests toward -X, both ends
 ROSETTE_ROLL = Roll(1.2)  # knuckle r 15.5 - rosette r 13 leaves 2.5 of flat face
@@ -102,8 +109,8 @@ HEAD_BED = BedLead(0.8, 2.0)  # the head prints on its +Y face
 HEAD_ROLL = Roll(2.0)
 WAIST_START_DEG = 55.0
 WAIST_RUN = 12.0
-SPOT = 2.5  # every knob seat is a spot face this deep; the springs hide in it
-SPOT_D = WASHER_M8.outer + 0.4
+SPOT = 5.0  # every knob seat is a spot face this deep; the ring hides in it
+SPOT_D = JOINT_RING.outer + 2 * BULGE_ROOM
 KNOB_RIM_GAP = 0.5  # knob rim above the face round its spot face
 KNOB_FLUTES = 24
 KNOB_FLUTE_R = 1.1
@@ -112,30 +119,37 @@ KNOB_BED = 0.6
 KNOB_CROWN_H = 3.0  # elliptic crown: an exact conic, G2 into the wall
 KNOB_CROWN_R = 11.0
 KNOB_CROWN_START = 25.0  # degrees above the crown's equator where the blend lands
-KNOB_ROOF = 2.0
-HEAD_PRESS = 0.6  # the knurled screw head is melted into a pocket this much under its size
+KNOB_ROOF = 7.0  # the crown stands far enough off the pedestal for a grip at J1
+HEAD_PRESS = 0.3  # the screw head is melted into a pocket this much under its size
 RING_OUTER = 2 * 13.0
-RING_INNER = SHOULDER_M6.shoulder_d + 0.8
-J_SPRINGS = 5
-J_TARGET = 0.6  # design deflection of the joint springs, share of h0
-J3_TARGET = 0.5
-J_L1 = 20.0
-PIVOT_L1 = 40.0
+RING_INNER = 9.0  # well over the column: friction acts on the outer part of the ring
+J_TARGET = 0.75  # design deflection of the joint rings, share of h0
+J3_TARGET = 0.7  # J3 also carries the friction ring's tolerance
+J_SCREW = 30.0  # the longest M3 in stock
+J_COLUMN = 3  # loose inserts: 17.6 mm of shoulder leaves 11 mm of thread
+J_SEATED = 2  # one insert holds 90 N; the rosettes need more
+PIVOT_DROP = 8.0  # the pivot knob's crown hangs this far under the collar
 
 
 # --- Stops -------------------------------------------------------------------------------------
 
 
 def joint_stop(label: str) -> StopSpec:
-    """J3 sits softer: its band also carries the printed ring, and friction needs less."""
+    """J3 sits a little softer: its band also carries the printed friction ring."""
     target = J3_TARGET if label == "J3" else J_TARGET
-    return StopSpec(label, SHOULDER_M6, SPRING_B16, J_SPRINGS, WASHER_M8, WASHER_M8,
-                    INSERT_M6, target, J_L1)
+    return StopSpec(label, CSK_M3, J_SCREW, J_COLUMN, JOINT_RING, WASHER_M3, INSERT_M3,
+                    J_SEATED, target)
 
 
 def pivot_stop() -> StopSpec:
-    return StopSpec("pan pivot", SHOULDER_M6, SPRING_B16, J_SPRINGS, WASHER_M8, WASHER_M8,
-                    INSERT_M6, J_TARGET, PIVOT_L1)
+    return StopSpec("pan pivot", CSK_M3, J_SCREW, J_COLUMN, JOINT_RING, WASHER_M3, INSERT_M3,
+                    J_SEATED, J_TARGET)
+
+
+def pivot_seat_z(spec: Params) -> float:
+    """Ring seat under the collar's tail: the pivot stop's clamped length below the insert
+    top, which sits INSERT_SINK into the pedestal resting MODEL_GAP above the collar."""
+    return spec.collar_h + MODEL_GAP + INSERT_SINK - pivot_stop().clamped
 
 
 def pitch_gap(spec: Params) -> float:
@@ -162,6 +176,16 @@ def knob_skirt() -> float:
     """Knob rim to the screw head's underside: the stack above the seat less the spot face
     and the rim gap."""
     return joint_stop("J").above_seat - SPOT - KNOB_RIM_GAP
+
+
+def pivot_rim_z(spec: Params) -> float:
+    return pivot_seat_z(spec) - SPOT - KNOB_RIM_GAP
+
+
+def pivot_knob_roof(spec: Params) -> float:
+    """PETG between the pivot knob's head pocket and its crown: the crown hangs PIVOT_DROP
+    under the collar."""
+    return pivot_rim_z(spec) + PIVOT_DROP - knob_height(0.0)
 
 
 # --- Rosette -----------------------------------------------------------------------------------
@@ -296,7 +320,7 @@ def build_base(spec: Params) -> Part:
     face = base_knob_seat_x(spec) - SPOT
     body -= rod(clear, spec.ball_r, Vector(face, 0, j1.Z), (-1, 0, 0))  # milled knob flat
     body -= teardrop_rod(SPOT_D, SPOT + 1, Vector(face - 1, 0, j1.Z), (1, 0, 0), up)
-    body -= teardrop_rod(SHOULDER_M6.shoulder_d + 0.4, 2 * spec.ball_r,
+    body -= teardrop_rod(COLUMN_BORE, 2 * spec.ball_r,
                          Vector(face - spec.ball_r, 0, j1.Z), (1, 0, 0), up)
     body = with_rosette(body, spec, j1, 1.0, BASE_PHASE)
     for cutter in pivot_insert().cutters():
@@ -306,7 +330,7 @@ def build_base(spec: Params) -> Part:
 
 def pivot_insert() -> SeatedInsert:
     """The pan pivot's insert, pressed up into the pedestal from its pivot face."""
-    return SeatedInsert("pan pivot", INSERT_M6, Vector(0, 0, 0), Vector(0, 0, 1))
+    return pivot_stop().seated_insert("pan pivot", Vector(0, 0, 0), Vector(0, 0, 1))
 
 
 # --- Link and tip --------------------------------------------------------------------------------
@@ -362,7 +386,7 @@ def link_skin(spec: Params) -> Part:
 def link_inserts(spec: Params, ends: tuple[str, ...]) -> list[SeatedInsert]:
     """Inserts pressed from the inner face toward +X (vertical in print) at the far ends."""
     where = {"A": Vector(0, 0, 0), "B": Vector(0, spec.link_pitch, 0)}
-    return [SeatedInsert(f"end {end}", INSERT_M6, where[end], Vector(1, 0, 0))
+    return [joint_stop("J").seated_insert(f"end {end}", where[end], Vector(1, 0, 0))
             for end in ends]
 
 
@@ -382,7 +406,7 @@ def build_tip(spec: Params) -> Part:
     flat friction face for the TPU ring, with the J3 insert."""
     t = link_t(spec)
     body = link_skin(spec)
-    body -= rod(SHOULDER_M6.shoulder_d + 0.4, t + 2, (-1, 0, 0), (1, 0, 0))
+    body -= rod(COLUMN_BORE, t + 2, (-1, 0, 0), (1, 0, 0))
     body -= rod(SPOT_D, SPOT + 1, Vector(t - SPOT, 0, 0), (1, 0, 0))
     body = with_rosette(body, spec, Vector(0, 0, 0), -1.0, LINK_PHASE)
     for cutter in link_inserts(spec, ("B",))[0].cutters():
@@ -457,7 +481,7 @@ def build_head(spec: Params) -> Part:
     block = head_block_t()
     up = Vector(0, -1, 0)  # print-up: the head prints on its +Y face
     body = head_skin(spec)
-    body -= teardrop_rod(SHOULDER_M6.shoulder_d + 0.4, block + 2, (-1, 0, 0), (1, 0, 0), up)
+    body -= teardrop_rod(COLUMN_BORE, block + 2, (-1, 0, 0), (1, 0, 0), up)
     body -= teardrop_rod(SPOT_D, SPOT + 1, (block - SPOT, 0, 0), (1, 0, 0), up)
     socket = camera_socket(spec)
     _face_top, under, top = head_heights(spec)
@@ -475,13 +499,18 @@ def build_head(spec: Params) -> Part:
 KNOB_CEILING = 1.4  # 45 degree ring over the head pocket: the flat ceiling bridges <= 10
 
 
-def knob_height() -> float:
-    return knob_skirt() + SHOULDER_M6.head_k + KNOB_CEILING + KNOB_ROOF + KNOB_CROWN_H
+def head_k() -> float:
+    """The countersunk head's height above its washer."""
+    return joint_stop("J").head_k
 
 
-def knob_profile_wire(spec: Params) -> Wire:
+def knob_height(roof: float = KNOB_ROOF) -> float:
+    return knob_skirt() + head_k() + KNOB_CEILING + roof + KNOB_CROWN_H
+
+
+def knob_profile_wire(spec: Params, roof: float = KNOB_ROOF) -> Wire:
     """(r, z): bed lead, straight wall, G2 blend, an elliptic crown (exact conic) to the axis."""
-    radius, height = spec.knuckle_r * 0.9, knob_height()
+    radius, height = spec.knuckle_r * 0.9, knob_height(roof)
     a, b = KNOB_CROWN_R, KNOB_CROWN_H
     theta = radians(KNOB_CROWN_START)
     on_crown = Vector(a * cos(theta), height - b + b * sin(theta))
@@ -505,10 +534,11 @@ def knob_d(spec: Params) -> float:
     return 2 * spec.knuckle_r * 0.9
 
 
-def build_knob(spec: Params) -> Part:
+def build_knob(spec: Params, roof: float = KNOB_ROOF, label: str = "knob") -> Part:
+    """A knob that holds a screw head: the joints' (roof KNOB_ROOF) or the pivot's."""
     # Two 180 degree halves: a single 360 degree revolve of the crown and its G2 blend
     # does not survive the STEP round trip (it reads back 12 % small and invalid).
-    profile = Plane.XZ.location * make_face(knob_profile_wire(spec)).faces()[0]
+    profile = Plane.XZ.location * make_face(knob_profile_wire(spec, roof)).faces()[0]
     half = revolve(profile, Axis.Z, 180)
     body = half + half.rotate(Axis.Z, 180)
     radius = knob_d(spec) / 2
@@ -516,15 +546,26 @@ def build_knob(spec: Params) -> Part:
         angle = radians(360 / KNOB_FLUTES * (k + 0.5))
         reach = radius + KNOB_FLUTE_OFFSET
         centre = Vector(reach * cos(angle), reach * sin(angle), -1)
-        body -= rod(2 * KNOB_FLUTE_R, knob_skirt() + SHOULDER_M6.head_k + 1, centre, (0, 0, 1))
+        body -= rod(2 * KNOB_FLUTE_R, knob_skirt() + head_k() + 1, centre, (0, 0, 1))
     skirt = knob_skirt()
     body -= rod(SPOT_D + 0.2, skirt + 1, (0, 0, -1), (0, 0, 1))
-    pocket = SHOULDER_M6.head_d - HEAD_PRESS
-    body -= rod(pocket, SHOULDER_M6.head_k + 0.01, (0, 0, skirt), (0, 0, 1))
-    top = skirt + SHOULDER_M6.head_k
+    pocket = CSK_M3.head_d - HEAD_PRESS
+    body -= rod(pocket, head_k() + 0.01, (0, 0, skirt), (0, 0, 1))
+    top = skirt + head_k()
     body -= Pos(0, 0, top) * Cone(pocket / 2, pocket / 2 - KNOB_CEILING, KNOB_CEILING,
                                   align=(Align.CENTER, Align.CENTER, Align.MIN))
-    return named(body, "knob")
+    return named(body, label)
+
+
+def build_pivot_knob(spec: Params) -> Part:
+    return build_knob(spec, pivot_knob_roof(spec), "pivot_knob")
+
+
+def build_joint_ring(spec: Params) -> Part:
+    """The TPU spring ring of J1, J2, J3 and the pan pivot, at its free height."""
+    ring = rod(JOINT_RING.outer, JOINT_RING.free_height, (0, 0, 0), (0, 0, 1))
+    ring -= rod(JOINT_RING.inner, JOINT_RING.free_height + 2, (0, 0, -1), (0, 0, 1))
+    return named(ring, "joint_ring")
 
 
 def build_ring(spec: Params) -> Part:
@@ -598,16 +639,26 @@ def checks_head(part: Part, spec: Params) -> list[Check]:
 
 def checks_knob(part: Part, spec: Params) -> list[Check]:
     rows = _printed(part)
-    rows.append(at_least("knob roof over the screw head pocket",
-                         knob_height() - KNOB_CROWN_H - knob_skirt() - SHOULDER_M6.head_k
+    roof = pivot_knob_roof(spec) if part.label == "pivot_knob" else KNOB_ROOF
+    rows.append(at_least(f"{part.label} roof over the screw head pocket",
+                         knob_height(roof) - KNOB_CROWN_H - knob_skirt() - head_k()
                          - KNOB_CEILING, PETG_WALL))
     flute_floor = knob_d(spec) / 2 + KNOB_FLUTE_OFFSET - KNOB_FLUTE_R
     rows.append(at_least("knob wall round the skirt bore, at a flute",
                          flute_floor - (SPOT_D + 0.2) / 2, PETG_WALL))
-    rows.append(at_least("knob skirt over the head washer", knob_skirt(), WASHER_M8.t))
+    rows.append(at_least("knob skirt over the head washer", knob_skirt(), WASHER_M3.t))
     outside = Wire(knob_profile_wire(spec).edges()[1:-1])  # not the base or the axis
     jump = max(curvature_jumps(outside))
     rows.append(Check("knob crown curvature jump (G2)", jump <= 1e-3, f"{jump:.2e} /mm"))
+    return rows
+
+
+def checks_joint_ring(part: Part, spec: Params) -> list[Check]:
+    rows = _printed(part)
+    wall = (JOINT_RING.outer - JOINT_RING.inner) / 2
+    rows.append(at_least("joint_ring radial wall", wall, 1.2))
+    rows.append(at_least("joint_ring bore over the column", JOINT_RING.inner
+                         - INSERT_M3.outer_d, 0.4))
     return rows
 
 

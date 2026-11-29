@@ -23,7 +23,10 @@ CHECKS: dict[str, Callable[[Part, Params], list[Check]]] = {
     "arm_tip": arm.checks_tip,
     "arm_head": arm.checks_head,
     "knob": arm.checks_knob,
+    "pivot_knob": arm.checks_knob,
     "j3_ring": arm.checks_ring,
+    "joint_ring": arm.checks_joint_ring,
+    "seam_ring": collar.checks_seam_ring,
     **dict.fromkeys(coupons.PRINT, coupons.checks),
 }
 PRINT = {**collar.PRINT, **arm.PRINT, **coupons.PRINT}
