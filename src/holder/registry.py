@@ -20,6 +20,7 @@ CHECKS: dict[str, Callable[[Part, Params], list[Check]]] = {
     **{f"seam_cap_{k}": collar.checks_cap for k in range(1, 5)},
     "arm_base": arm.checks_base,
     "arm_link": arm.checks_link,
+    "arm_link_bore": arm.checks_link_bore,
     "arm_tip": arm.checks_tip,
     "arm_head": arm.checks_head,
     "knob": arm.checks_knob,

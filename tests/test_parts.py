@@ -63,6 +63,21 @@ def test_shell_surface_is_g2_except_its_bed_lead(parts: dict, spec: Params) -> N
                                                collar.skin(spec)))
 
 
+def test_link_bore_passes_a_screw_and_still_indexes(spec: Params) -> None:
+    part = arm.build_link_bore(spec)
+    assert not _failed(arm.checks_link_bore(part, spec))
+
+
+def test_plugged_link_bore_fails(spec: Params) -> None:
+    from holder.common import rod
+
+    part = arm.build_link_bore(spec)
+    plugged = part + rod(3.0, arm.link_t(spec), (0, spec.link_pitch, 0), (1, 0, 0))
+    plugged.label = "arm_link_bore"
+    failed = _failed(arm.checks_link_bore(plugged, spec))
+    assert any("clears the shoulder" in name for name, _ in failed)
+
+
 def test_a_boss_fused_onto_the_pedestal_shows_its_crease(parts: dict, spec: Params) -> None:
     """The finished-part probe sees a junction between two fused volumes."""
     boss = Pos(0, 0, 8) * box_from(-30, -4, 0, -15, 4, 6)

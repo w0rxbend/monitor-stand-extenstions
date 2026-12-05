@@ -157,6 +157,7 @@ def printed_parts(spec: Params) -> dict[str, Part]:
         "collar_front": front, "collar_back": back,
         "liner_front": liner_front, "liner_back": liner_back,
         "arm_base": arm.build_base(spec), "arm_link": arm.build_link(spec),
+        "arm_link_bore": arm.build_link_bore(spec),
         "arm_tip": arm.build_tip(spec), "arm_head": arm.build_head(spec),
         "knob": arm.build_knob(spec), "pivot_knob": arm.build_pivot_knob(spec),
         "j3_ring": arm.build_ring(spec), "joint_ring": arm.build_joint_ring(spec),

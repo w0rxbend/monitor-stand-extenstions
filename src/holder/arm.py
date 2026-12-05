@@ -40,6 +40,7 @@ from build123d import (
     Plane,
     Polygon,
     Pos,
+    Rot,
     Vector,
     Vertex,
     Wire,
@@ -50,9 +51,11 @@ from build123d import (
 
 from holder.common import (
     MODEL_GAP,
+    VOL_EPS,
     Check,
     SeatedInsert,
     at_least,
+    intersection_volume,
     named,
     one_solid,
     overhang_rows,
@@ -60,6 +63,8 @@ from holder.common import (
     rod,
     skin_rows,
     teardrop_rod,
+    void_open,
+    within,
 )
 from holder.form import (
     BedLead,
@@ -93,6 +98,7 @@ from holder.stops import StopSpec
 PRINT = {
     "arm_base": (0, 0, -1),
     "arm_link": (1, 0, 0),
+    "arm_link_bore": (1, 0, 0),
     "arm_tip": (1, 0, 0),
     "arm_head": (0, 1, 0),
     "knob": (0, 0, -1),
@@ -343,7 +349,8 @@ def _on_yz(part: Part, x: float) -> Part:
 
 def dog_bone(spec: Params) -> Face:
     """Link plan in (y, z): end circles joined to a straight waist by G2 quintic blends."""
-    radius, pitch, half = spec.knuckle_r, spec.link_pitch, spec.link_waist / 2
+    radius, pitch = spec.knuckle_r, spec.link_pitch
+    half = spec.link_waist / 2
     start = WAIST_START_DEG
     on_circle = Vector(radius * cos(radians(start)), radius * sin(radians(start)))
     waist_y = on_circle.X + WAIST_RUN
@@ -399,6 +406,21 @@ def build_link(spec: Params) -> Part:
         for cutter in insert.cutters():
             body -= cutter
     return named(body, "arm_link")
+
+
+def build_link_bore(spec: Params) -> Part:
+    """arm_link with a through bore and a spot at each end.
+
+    The stop screw passes through and threads into an arm_link insert. The rosettes
+    stay, so the joint still indexes.
+    """
+    t = link_t(spec)
+    body = link_skin(spec)
+    for y in (0.0, spec.link_pitch):
+        body -= rod(COLUMN_BORE, t + 2, (-1, y, 0), (1, 0, 0))
+        body -= rod(SPOT_D, SPOT + 1, (t - SPOT, y, 0), (1, 0, 0))
+        body = with_rosette(body, spec, Vector(0, y, 0), -1.0, LINK_PHASE)
+    return named(body, "arm_link_bore")
 
 
 def build_tip(spec: Params) -> Part:
@@ -612,6 +634,53 @@ def _link_checks(part: Part, spec: Params, name: str) -> list[Check]:
 
 def checks_link(part: Part, spec: Params) -> list[Check]:
     return _link_checks(part, spec, "arm_link")
+
+
+def _bore_ends(spec: Params) -> tuple[tuple[str, float], ...]:
+    return (("A", 0.0), ("B", spec.link_pitch))
+
+
+def _bore_rows(part: Part, spec: Params) -> list[Check]:
+    t = link_t(spec)
+    rows = []
+    for label, y in _bore_ends(spec):
+        bore = rod(COLUMN_BORE - 0.2, t + 2, (-1, y, 0), (1, 0, 0))
+        rows.append(void_open(part, bore, f"arm_link_bore {label} clears the shoulder"))
+        spot = rod(SPOT_D - 0.4, SPOT - 0.3, (t - SPOT + 0.15, y, 0), (1, 0, 0))
+        rows.append(void_open(part, spot, f"arm_link_bore {label} spot face"))
+    return rows
+
+
+def _bore_mesh_rows(part: Part, spec: Params) -> list[Check]:
+    """Same rosette as arm_link: it meshes on index and clashes a half step off."""
+    gap = pitch_gap(spec)
+    half = 360 / spec.teeth / 2
+    meshed, _gaps = rosette(spec, -1.0, LINK_PHASE)
+    offset, _gaps = rosette(spec, -1.0, LINK_PHASE + half)
+    rows = []
+    for label, y in _bore_ends(spec):
+        mate = Pos(-gap, y, 0) * Rot(0, 180, 0) * meshed
+        volume = intersection_volume(part, mate)
+        rows.append(Check(f"arm_link_bore {label} meshes, no clash", volume <= VOL_EPS,
+                          f"{volume:.4f} mm3"))
+        rows.append(within(f"arm_link_bore {label} flank gap", part.distance_to(mate),
+                           0.05, 0.15))
+        clash = intersection_volume(part, Pos(-gap, y, 0) * Rot(0, 180, 0) * offset)
+        rows.append(Check(f"arm_link_bore {label} half index clashes", clash > 1.0,
+                          f"{clash:.4f} mm3"))
+    return rows
+
+
+def checks_link_bore(part: Part, spec: Params) -> list[Check]:
+    t = link_t(spec)
+    rows = _printed(part)
+    rows += skin_rows(part, "arm_link_bore", lambda c: abs(c.X - t) < 1e-4, link_skin(spec))
+    jump = max(curvature_jumps(dog_bone(spec).outer_wire()))
+    rows.append(Check("arm_link_bore plan curvature jump (G2)", jump <= 1e-3,
+                      f"{jump:.2e} /mm"))
+    rows += _bore_rows(part, spec)
+    rows += _bore_mesh_rows(part, spec)
+    return rows
 
 
 def checks_tip(part: Part, spec: Params) -> list[Check]:

@@ -55,6 +55,7 @@ All files in `exports/` are in print pose, bed face on Z = 0, as `.step`, `.stl`
 | `seam_cap_1` … `seam_cap_4` | 1 each | TPU 95A, collar colour | inner end down | solid | none: a 0.1 mm press fit |
 | `arm_base` | 1 | PETG | foot down | 6 / 6 / 60 % | neck bending, across: checked at 1.9 MPa |
 | `arm_link` | 1 | PETG | on its +X face | 6 / 5 / 50 % | waist bending, along |
+| `arm_link_bore` | 1 | PETG | on its +X face | 6 / 5 / 50 % | waist bending, along |
 | `arm_tip` | 1 | PETG | on its +X face | 6 / 5 / 50 % | waist bending, along |
 | `arm_head` | 1 | PETG | on its +Y face | 6 / 6 / 60 % | platform and block bending, along |
 | `knob` | 3 | PETG | rim down | 4 / 5 / 40 % | hand torque |
@@ -63,6 +64,8 @@ All files in `exports/` are in print pose, bed face on Z = 0, as `.step`, `.stl`
 | `seam_ring` | 4 | TPU 95A | flat | all perimeters, slow | the spring of each seam stop |
 | `j3_ring` | 1 | TPU 95A | flat | solid | compression |
 | `coupon_*` | 1 each | as parent | as parent | as parent | fit tests only |
+
+`arm_link_bore` is an `arm_link` with a through hole at each end. The stop screw passes through and threads into an `arm_link` insert. The Hirth teeth stay, so the joint still indexes.
 
 Every part passes an overhang check in print pose: no down-facing surface steeper than 45° unless it is a flat ceiling within 5 mm of its edge. Horizontal holes of 6.5 mm and over have a 45° teardrop roof; the M3 insert holes (4.0) stay round. Walls: 1.5 mm PETG, 1.2 mm TPU, and the insert maker's wall round every knurl (M3 1.6), measured with solid probes.
 
